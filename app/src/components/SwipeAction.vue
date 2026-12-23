@@ -162,7 +162,7 @@ defineExpose({ close, isOpen: () => offset.value < -OPEN_THRESHOLD })
   position: relative;
   overflow: hidden;
   border-radius: var(--md-shape-md);
-  margin-bottom: var(--md-spacing-sm);
+  margin-bottom: 10rpx;
 }
 
 .swipe__action {

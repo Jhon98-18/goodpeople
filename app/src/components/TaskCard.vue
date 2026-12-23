@@ -108,7 +108,7 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
 <template>
   <view class="task-card" :class="{ 'task-card--done': done }" :style="roleStyle">
     <view class="task-card__bar" />
-    <view class="task-card__main">
+    <view class="task-card__main" :class="{ 'task-card__main--edit': editing }">
       <input
         v-if="editing"
         class="task-card__input"
@@ -121,7 +121,7 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
         @blur="onConfirm"
       />
       <text v-else class="task-card__title" @tap.stop="emit('titleTap')">{{ title }}</text>
-      <view v-if="roleName || dayTags?.length || spanLabel || (scheduleLabel && scheduleOptions?.length && !editing)" class="task-card__meta">
+      <view v-if="!editing && (roleName || dayTags?.length || spanLabel || (scheduleLabel && scheduleOptions?.length))" class="task-card__meta">
         <text v-if="roleName" class="task-card__role">{{ roleName }}</text>
         <text
           v-for="tag in dayTags"
@@ -130,7 +130,7 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
           :class="{ 'task-card__tag--on': highlightTag === tag }"
         >{{ tag }}</text>
         <text v-if="spanLabel" class="task-card__tag" @tap.stop="emit('cycleSpan')">{{ spanLabel }}</text>
-        <view v-if="scheduleLabel && scheduleOptions?.length && !editing" @touchstart.stop @mousedown.stop>
+        <view v-if="scheduleLabel && scheduleOptions?.length" @touchstart.stop @mousedown.stop>
           <picker mode="selector" :value="0" :range="[`请选择${scheduleLabel.slice(2)}`, ...scheduleOptions]" @change="onScheduleChange">
             <button class="task-card__schedule">{{ scheduleLabel }}</button>
           </picker>
@@ -151,12 +151,13 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 20rpx;
-  min-height: 136rpx;
-  padding: 20rpx 24rpx;
+  gap: 12rpx;
+  min-height: var(--md-task-card-min);
+  padding: 12rpx 16rpx 12rpx 18rpx;
   background: var(--wc-bg-elevated);
-  border-radius: 48rpx;
+  border-radius: 28rpx;
   box-shadow: var(--wc-shadow-card);
+  box-sizing: border-box;
   transition:
     opacity var(--md-duration-short) var(--md-ease-emphasized),
     transform var(--md-duration-short) var(--md-ease-emphasized);
@@ -164,7 +165,7 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
 
 .task-card__bar {
   width: 6rpx;
-  height: 48rpx;
+  height: 36rpx;
   border-radius: 999rpx;
   background: var(--role-color, var(--md-color-primary));
   flex-shrink: 0;
@@ -174,23 +175,33 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-direction: column;
-  gap: 8rpx;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8rpx 12rpx;
+}
+
+.task-card__main--edit {
+  flex-wrap: nowrap;
 }
 
 .task-card__title {
+  flex: 1;
+  min-width: 0;
   font-family: var(--md-font-sans);
-  font-size: 28rpx;
+  font-size: var(--md-type-body-large);
   font-weight: 400;
   color: var(--md-color-on-surface);
-  line-height: 1.5;
+  line-height: 1.35;
   word-break: break-all;
 }
 
 .task-card__input {
-  font-size: 28rpx;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--md-type-body-large);
   color: var(--md-color-on-surface);
-  height: 56rpx;
+  height: 48rpx;
 }
 
 .task-card__meta {
@@ -198,6 +209,7 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
   align-items: center;
   flex-wrap: wrap;
   gap: 8rpx;
+  flex-shrink: 0;
 }
 
 .task-card__role,
@@ -220,15 +232,16 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
 
 .task-card__schedule {
   margin: 0;
-  padding: 4rpx 16rpx;
-  min-height: 56rpx;
+  padding: 0 14rpx;
+  min-height: 40rpx;
+  height: 40rpx;
   border: 0;
   border-radius: 999rpx;
   color: var(--md-color-on-primary-container);
   background: var(--md-color-primary-container);
   font: inherit;
-  font-size: 24rpx;
-  line-height: 1.4;
+  font-size: var(--md-type-body-small);
+  line-height: 1.2;
   display: flex;
   align-items: center;
 }
@@ -239,8 +252,8 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
 
 .task-card__check {
   flex-shrink: 0;
-  width: 72rpx;
-  height: 72rpx;
+  width: 56rpx;
+  height: 56rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -249,7 +262,7 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
 .task-card__box {
   width: 40rpx;
   height: 40rpx;
-  border: 2rpx solid var(--wc-border-dashed);
+  border: 2rpx solid var(--wc-color-cream-250);
   border-radius: 14rpx;
   background: var(--wc-bg-elevated);
   box-sizing: border-box;

@@ -697,9 +697,9 @@ function onScrollTouchMove(e: unknown) {
 
 .role-group {
   position: relative;
-  margin-bottom: 32rpx;
-  padding: 32rpx;
-  border-radius: 40rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 32rpx;
   background: var(--md-color-primary-container);
   transition: background var(--md-duration-short) var(--md-ease-emphasized);
 }
@@ -798,7 +798,7 @@ function onScrollTouchMove(e: unknown) {
   border-radius: 999rpx;
   background: var(--md-color-drop-tint);
   overflow: hidden;
-  margin-bottom: 24rpx;
+  margin-bottom: 16rpx;
 }
 
 .role-group__bar-fill {
