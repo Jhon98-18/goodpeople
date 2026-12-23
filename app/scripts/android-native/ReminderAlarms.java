@@ -16,6 +16,7 @@ import org.json.JSONObject;
 public final class ReminderAlarms {
     public static final String PREFS = "weekly_compass_reminders";
     public static final String KEY_PLAN = "plan";
+    public static final String KEY_IDS = "ids";
     public static final String ACTION = "com.weeklycompass.app.TASK_REMIND";
 
     private ReminderAlarms() {}
@@ -29,6 +30,9 @@ public final class ReminderAlarms {
 
     public static void rescheduleFromPrefs(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+        cancelPersistedAlarms(context, am, prefs);
         String json = prefs.getString(KEY_PLAN, "[]");
         JSONArray arr;
         try {
@@ -36,8 +40,6 @@ public final class ReminderAlarms {
         } catch (Exception e) {
             return;
         }
-        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        if (am == null) return;
         long now = System.currentTimeMillis();
         for (int i = 0; i < arr.length(); i++) {
             try {
@@ -56,14 +58,46 @@ public final class ReminderAlarms {
                     flags |= PendingIntent.FLAG_IMMUTABLE;
                 }
                 PendingIntent pi = PendingIntent.getBroadcast(context, nid, intent, flags);
-                if (Build.VERSION.SDK_INT >= 23) {
-                    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fireAt, pi);
-                } else {
-                    am.setExact(AlarmManager.RTC_WAKEUP, fireAt, pi);
+                try {
+                    if (Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) {
+                        am.set(AlarmManager.RTC_WAKEUP, fireAt, pi);
+                    } else if (Build.VERSION.SDK_INT >= 23) {
+                        am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fireAt, pi);
+                    } else {
+                        am.setExact(AlarmManager.RTC_WAKEUP, fireAt, pi);
+                    }
+                } catch (SecurityException denied) {
+                    am.set(AlarmManager.RTC_WAKEUP, fireAt, pi);
                 }
             } catch (Exception ignored) {
                 // 单条失败不影响其余
             }
+        }
+    }
+
+    private static void cancelPersistedAlarms(
+            Context context,
+            AlarmManager alarmManager,
+            SharedPreferences prefs
+    ) {
+        JSONArray ids;
+        try {
+            ids = new JSONArray(prefs.getString(KEY_IDS, "[]"));
+        } catch (Exception ignored) {
+            return;
+        }
+        for (int i = 0; i < ids.length(); i++) {
+            int nid = ids.optInt(i, 0);
+            if (nid <= 0) continue;
+            Intent intent = new Intent(ACTION);
+            intent.setClassName(context, "com.weeklycompass.app.TaskReminderReceiver");
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= 23) {
+                flags |= PendingIntent.FLAG_IMMUTABLE;
+            }
+            PendingIntent pi = PendingIntent.getBroadcast(context, nid, intent, flags);
+            alarmManager.cancel(pi);
+            pi.cancel();
         }
     }
 }

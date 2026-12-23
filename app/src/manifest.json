@@ -28,7 +28,7 @@
           "<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>"
         ],
         "minSdkVersion": 21,
-        "targetSdkVersion": 33,
+        "targetSdkVersion": 36,
         "abiFilters": ["armeabi-v7a", "arm64-v8a"]
       },
       "icons": {
