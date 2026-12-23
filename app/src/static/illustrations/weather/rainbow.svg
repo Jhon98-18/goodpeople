@@ -1,0 +1,23 @@
+<svg width="200" height="160" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#229;&#145;&#168;&#231;&#189;&#151;&#231;&#155;&#152; &#194;&#183; &#229;&#164;&#169;&#230;&#176;&#148;&#231;&#180;&#160;&#230;&#157;&#144; / 4 &#230;&#172;&#190;">
+<path d="M-844 -42C-844 -43.1046 -843.105 -44 -842 -44H250C251.105 -44 252 -43.1046 252 -42V190C252 191.105 251.105 192 250 192H-842C-843.105 192 -844 191.105 -844 190V-42Z" fill="#FCF9F4"/>
+<path d="M-842 -44V-43H250V-44V-45H-842V-44ZM252 -42H251V190H252H253V-42H252ZM250 192V191H-842V192V193H250V192ZM-844 190H-843V-42H-844H-845V190H-844ZM-842 192V191C-842.552 191 -843 190.552 -843 190H-844H-845C-845 191.657 -843.657 193 -842 193V192ZM252 190H251C251 190.552 250.552 191 250 191V192V193C251.657 193 253 191.657 253 190H252ZM250 -44V-43C250.552 -43 251 -42.5523 251 -42H252H253C253 -43.6568 251.657 -45 250 -45V-44ZM-842 -44V-45C-843.657 -45 -845 -43.6568 -845 -42H-844H-843C-843 -42.5523 -842.552 -43 -842 -43V-44Z" fill="black" fill-opacity="0.1"/>
+<g id="&#229;&#164;&#169;&#230;&#176;&#148; / &#229;&#189;&#169;&#232;&#153;&#185;">
+<g id="Frame">
+<g id="rainbow">
+<path id="Vector" d="M40 108C40 74 66 46 100 46C134 46 160 74 160 108H150C150 79 128 56 100 56C72 56 50 79 50 108H40Z" fill="#F6E8D6" stroke-linecap="round" stroke-linejoin="round" stroke="#A0AE88"/>
+<path id="Vector_2" d="M50 108C50 79 72 56 100 56C128 56 150 79 150 108H140C140 85 123 66 100 66C77 66 60 85 60 108H50Z" fill="#E9D59C" stroke-linecap="round" stroke-linejoin="round" stroke="#A0AE88"/>
+<path id="Vector_3" d="M60 108C60 85 77 66 100 66C123 66 140 85 140 108H130C130 90 117 76 100 76C83 76 70 90 70 108H60Z" fill="#A8C18F" stroke-linecap="round" stroke-linejoin="round" stroke="#A0AE88"/>
+</g>
+<g id="cloud-left">
+<path id="Vector_4" d="M39 119C32 119 28 115 28 109C28 103 33 99 39 100C39 93 44 88 50 88C57 88 62 93 63 99C68 96 74 99 76 104C78 105 80 108 80 111C80 117 75 120 69 120L39 119Z" fill="#FCF8EE" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="#A0AE88"/>
+<path id="Vector_5" d="M44 98C45 95 47 93 50 93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<g id="cloud-right">
+<path id="Vector_6" d="M131 120C125 120 121 116 121 111C121 106 125 102 130 102C131 95 136 91 142 91C148 91 152 95 153 100C159 96 166 99 168 105C172 106 174 109 174 112C174 117 170 120 164 120H131Z" fill="#FCF8EE" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="#A0AE88"/>
+<path id="Vector_7" d="M135 101C136 98 138 96 141 96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+﻿HarmonyOS Sans Fonts — used under the HarmonyOS Sans Fonts License Agreement
+(Huawei Device Co., Ltd.). This software embeds unmodified HarmonyOS Sans SC
+font files. See: https://developer.huawei.com/consumer/cn/doc/design-guides/font-0000001828772001
+
+Inter — SIL Open Font License 1.1
+https://github.com/rsms/inter
+
+Caveat — SIL Open Font License 1.1
+https://github.com/googlefonts/caveat

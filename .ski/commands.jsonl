@@ -1,0 +1,6 @@
+﻿{"command":"tts.speak","text":"Connected. SKI is live."}
+{"command":"tts.speak","text":"Connected. What do you need?"}
+{"command":"tts.speak","text":"Listening. What do you need?"}
+{"command":"tts.speak","text":"Did not catch that. Say it again?"}
+{"command":"tts.speak","text":"Still unclear. What should I do?"}
+{"command":"tts.speak","text":"Show them what? Tell me the target."}

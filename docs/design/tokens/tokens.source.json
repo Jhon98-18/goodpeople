@@ -1,0 +1,328 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "周罗盘 Weekly Compass · 设计令牌源文件（唯一事实源）。改这里，然后运行 node build.mjs 生成 Figma / Tokens Studio / CSS / 预览。",
+  "color": {
+    "$type": "color",
+    "cream": {
+      "0": { "$value": "#FFFFFF", "$description": "卡片/输入框/任务行底" },
+      "25": { "$value": "#F6F4EE", "$description": "次级底、下沉区" },
+      "50": { "$value": "#FCF9F4", "$description": "页面底色（米白）" },
+      "100": { "$value": "#F6F4EE", "$description": "高阶容器 / 图标按钮底" },
+      "150": { "$value": "#E4E0D6", "$description": "次要块、计数徽标、滑出删除面" },
+      "200": { "$value": "#E4E0D6", "$description": "1px 分隔线、卡片描边" },
+      "250": { "$value": "#D9DED2", "$description": "虚线框、空槽 +、把手" }
+    },
+    "ink": {
+      "900": { "$value": "#2F2C28", "$description": "主文字 / 深底（Toast）" },
+      "800": { "$value": "#333333", "$description": "橄榄绿底上的文字" },
+      "600": { "$value": "#5C584F", "$description": "次级正文" },
+      "550": { "$value": "#5F5A52", "$description": "11–13px 元信息" },
+      "500": { "$value": "#5F5A52", "$description": "次要说明、未选中 Tab" },
+      "400": { "$value": "#D9DED2", "$description": "描边、禁用" }
+    },
+    "olive": {
+      "50": { "$value": "#DCE6D4", "$description": "鼠尾草浅底" },
+      "100": { "$value": "#D3DFBA", "$description": "主色浅底、选中 chip、角色洗底" },
+      "200": { "$value": "#CADCAB", "$description": "选中日" },
+      "500": { "$value": "#A7C08F", "$description": "品牌橄榄绿：主按钮、完成勾选" },
+      "600": { "$value": "#7E9A6A", "$description": "Tab 选中" },
+      "700": { "$value": "#506747", "$description": "橄榄绿文字、眉标、焦点环" }
+    },
+    "moss": {
+      "50": { "$value": "#F6F4EE", "$description": "苔绿最浅" },
+      "100": { "$value": "#C7D5BE", "$description": "正向底" },
+      "500": { "$value": "#667E5C", "$description": "成长 / 完成的辅助色（少量）" },
+      "700": { "$value": "#3E4B40", "$description": "苔绿文字" }
+    },
+    "clay": {
+      "100": { "$value": "#F3E8E1", "$description": "危险底 / 现在指示 pill" },
+      "500": { "$value": "#8F6A58", "$description": "删除、危险、现在指示线" },
+      "900": { "$value": "#5A4034", "$description": "危险底上的文字" }
+    }
+  },
+
+  "semantic": {
+    "$type": "color",
+    "bg": {
+      "app": { "$value": "{color.cream.50}", "$description": "页面底" },
+      "elevated": { "$value": "{color.cream.0}", "$description": "卡片 / Sheet 内元素" },
+      "sunken": { "$value": "{color.cream.25}", "$description": "TabBar / 下沉区" },
+      "subtle": { "$value": "{color.cream.150}", "$description": "次要容器" },
+      "high": { "$value": "{color.cream.100}", "$description": "图标按钮底 / 计数底" }
+    },
+    "text": {
+      "primary": { "$value": "{color.ink.900}", "$description": "标题 / 正文（13.4:1）" },
+      "secondary": { "$value": "{color.ink.600}", "$description": "目标 / 说明（5.3:1）" },
+      "meta": { "$value": "{color.ink.550}", "$description": "11–13px 元信息（4.6:1）" },
+      "decorative": { "$value": "{color.ink.500}", "$description": "仅装饰与未选中图标" },
+      "inverse": { "$value": "{color.cream.50}", "$description": "深底上的文字" }
+    },
+    "border": {
+      "hairline": { "$value": "{color.cream.200}", "$description": "1px 描边 / 分隔" },
+      "dashed": { "$value": "{color.cream.250}", "$description": "虚线（收集箱、空槽）" },
+      "strong": { "$value": "{color.ink.400}", "$description": "输入框悬停 / 强描边" }
+    },
+    "accent": {
+      "primary": { "$value": "{color.olive.500}", "$description": "品牌橄榄绿" },
+      "primary-ink": { "$value": "{color.ink.800}", "$description": "橄榄绿底上的文字" },
+      "primary-soft": { "$value": "{color.olive.100}", "$description": "橄榄绿浅底" },
+      "primary-soft-ink": { "$value": "{color.olive.700}", "$description": "橄榄绿浅底上的文字" },
+      "brand-text": { "$value": "{color.olive.700}", "$description": "橄榄绿文字链接 / 操作" },
+      "success": { "$value": "{color.moss.500}", "$description": "完成、成长" },
+      "success-soft": { "$value": "{color.moss.100}", "$description": "完成底" },
+      "success-text": { "$value": "{color.moss.700}", "$description": "苔绿文字（6.5:1）" },
+      "danger": { "$value": "{color.clay.500}", "$description": "删除 / 危险" },
+      "danger-soft": { "$value": "{color.clay.100}", "$description": "危险底" },
+      "danger-text": { "$value": "{color.clay.900}", "$description": "危险底上的文字" }
+    },
+    "inverse": {
+      "surface": { "$value": "{color.ink.900}", "$description": "Toast / 反色面" },
+      "on-surface": { "$value": "{color.cream.50}", "$description": "Toast 文字" }
+    },
+    "overlay": {
+      "scrim": { "$value": "#2F2C2852", "$description": "Sheet 遮罩（32%）" },
+      "drop-tint": { "$value": "#A7C08F2E", "$description": "投放区底色（18%）" },
+      "drop-tint-strong": { "$value": "#A7C08F52", "$description": "投放区高亮底色（32%）" }
+    },
+    "focus": {
+      "ring": { "$value": "{color.olive.700}", "$description": "键盘焦点环" }
+    }
+  },
+
+  "role": {
+    "$description": "角色色板：只用于色点 / 色轨 / 进度条 / 洗底，正文永远不用角色色。",
+    "0": {
+      "name": { "$value": "杏", "$type": "string" },
+      "fill": { "$value": "#E8A87C", "$type": "color" },
+      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "ink": { "$value": "#8A5A38", "$type": "color", "$description": "角色色上可读的文字（如需要）" }
+    },
+    "1": {
+      "name": { "$value": "沙", "$type": "string" },
+      "fill": { "$value": "#D4B56A", "$type": "color" },
+      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "ink": { "$value": "#7A6730", "$type": "color" }
+    },
+    "2": {
+      "name": { "$value": "青", "$type": "string" },
+      "fill": { "$value": "#7A9E8E", "$type": "color" },
+      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "ink": { "$value": "#3E6247", "$type": "color" }
+    },
+    "3": {
+      "name": { "$value": "蓝", "$type": "string" },
+      "fill": { "$value": "#6B8FA3", "$type": "color" },
+      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "ink": { "$value": "#3B5D68", "$type": "color" }
+    },
+    "4": {
+      "name": { "$value": "紫", "$type": "string" },
+      "fill": { "$value": "#C5B4E3", "$type": "color" },
+      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "ink": { "$value": "#5B4C86", "$type": "color" }
+    },
+    "wash-angle": { "$value": "165deg", "$type": "dimension", "$description": "洗底渐变方向，5 色统一" }
+  },
+
+  "metric": {
+    "space": {
+      "$type": "dimension",
+      "0": { "$value": "0px" },
+      "2": { "$value": "2px" },
+      "4": { "$value": "4px" },
+      "6": { "$value": "6px" },
+      "8": { "$value": "8px" },
+      "12": { "$value": "12px" },
+      "16": { "$value": "16px" },
+      "20": { "$value": "20px" },
+      "24": { "$value": "24px" },
+      "32": { "$value": "32px" },
+      "40": { "$value": "40px" },
+      "48": { "$value": "48px" },
+      "56": { "$value": "56px" },
+      "64": { "$value": "64px" },
+      "80": { "$value": "80px" },
+      "96": { "$value": "96px" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "xs": { "$value": "7px", "$description": "复选框" },
+      "sm": { "$value": "12px", "$description": "小标签块" },
+      "md": { "$value": "16px", "$description": "任务行 / 输入框 / Toast" },
+      "lg": { "$value": "20px", "$description": "坞 / 结周选项卡" },
+      "xl": { "$value": "24px", "$description": "角色卡 / 卡片" },
+      "sheet": { "$value": "28px", "$description": "底部 Sheet 顶角" },
+      "full": { "$value": "999px", "$description": "胶囊 / 日期圆" }
+    },
+    "size": {
+      "$type": "dimension",
+      "layout": {
+        "page-width": { "$value": "390px" },
+        "page-margin": { "$value": "24px" },
+        "content-width": { "$value": "342px" },
+        "header-height": { "$value": "90px" },
+        "weekstrip-height": { "$value": "66px" },
+        "tabbar-height": { "$value": "64px" },
+        "statusbar-height": { "$value": "44px" },
+        "safearea-bottom": { "$value": "34px" },
+        "dock-height": { "$value": "56px" }
+      },
+      "task": {
+        "row-height": { "$value": "56px" },
+        "row-height-two-line": { "$value": "68px" },
+        "add-row-height": { "$value": "48px" },
+        "rail-width": { "$value": "3px" }
+      },
+      "control": {
+        "checkbox": { "$value": "22px" },
+        "switch-width": { "$value": "44px" },
+        "switch-height": { "$value": "26px" },
+        "button-height": { "$value": "48px" },
+        "button-height-sm": { "$value": "36px" },
+        "input-height": { "$value": "48px" },
+        "textarea-height": { "$value": "96px" },
+        "segment-height": { "$value": "36px" },
+        "color-dot": { "$value": "32px" },
+        "touch-min": { "$value": "44px" },
+        "icon": { "$value": "24px" },
+        "icon-sm": { "$value": "16px" }
+      },
+      "data": {
+        "progress-height": { "$value": "4px" },
+        "progress-height-lg": { "$value": "6px" },
+        "dot": { "$value": "8px" },
+        "badge": { "$value": "28px" }
+      },
+      "feedback": {
+        "toast-height": { "$value": "48px" },
+        "chip-height": { "$value": "24px" },
+        "daypill-height": { "$value": "20px" },
+        "sheet-handle-width": { "$value": "36px" },
+        "sheet-handle-height": { "$value": "4px" },
+        "swipe-action-width": { "$value": "72px" }
+      },
+      "calendar": {
+        "day-cell": { "$value": "34px" }
+      }
+    },
+    "border": {
+      "$type": "dimension",
+      "hairline": { "$value": "1px" },
+      "dashed": { "$value": "1.5px" },
+      "focus": { "$value": "2px" },
+      "rail": { "$value": "3px" }
+    },
+    "opacity": {
+      "$type": "number",
+      "disabled": { "$value": 0.38 },
+      "done": { "$value": 0.55 },
+      "scrim": { "$value": 0.32 },
+      "drop": { "$value": 0.08 },
+      "drop-strong": { "$value": 0.12 }
+    }
+  },
+
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "press": { "$value": "80ms" },
+      "fast": { "$value": "120ms" },
+      "base": { "$value": "200ms" },
+      "check-pop": { "$value": "240ms" },
+      "emphasized": { "$value": "280ms" },
+      "sheet": { "$value": "320ms" },
+      "settle": { "$value": "200ms" },
+      "count-up": { "$value": "600ms" },
+      "celebrate": { "$value": "700ms" },
+      "long-press": { "$value": "480ms" },
+      "undo-window": { "$value": "3500ms" }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": { "$value": [0.2, 0, 0, 1] },
+      "decelerate": { "$value": [0, 0, 0.2, 1] },
+      "accelerate": { "$value": [0.4, 0, 1, 1] },
+      "spring": { "$value": [0.34, 1.56, 0.64, 1] }
+    }
+  },
+
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": "HarmonyOS Sans SC", "$description": "中文与正文；缺字回退 Noto Sans SC / PingFang SC" },
+      "num": { "$value": "Inter", "$description": "数字、日期、时间；等宽数字" }
+    },
+    "weight": {
+      "$type": "number",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 }
+    }
+  },
+
+  "type": {
+    "$type": "typography",
+    "display-l": {
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "30px", "fontWeight": 600, "lineHeight": "36px", "letterSpacing": "0px" },
+      "$description": "页面标题"
+    },
+    "display-number": {
+      "$value": { "fontFamily": "Inter", "fontSize": "56px", "fontWeight": 600, "lineHeight": "56px", "letterSpacing": "0px" },
+      "$description": "结周大数字"
+    },
+    "title-l": {
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "26px", "fontWeight": 600, "lineHeight": "32px", "letterSpacing": "0px" },
+      "$description": "仪式/引导页标题"
+    },
+    "title-m": {
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "20px", "fontWeight": 600, "lineHeight": "26px", "letterSpacing": "0px" },
+      "$description": "卡片名、Sheet 标题"
+    },
+    "body-l": {
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "16px", "fontWeight": 400, "lineHeight": "24px", "letterSpacing": "0px" },
+      "$description": "任务标题、正文"
+    },
+    "body-m": {
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "14px", "fontWeight": 400, "lineHeight": "20px", "letterSpacing": "0px" },
+      "$description": "长期目标、说明"
+    },
+    "label-m": {
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "13px", "fontWeight": 500, "lineHeight": "18px", "letterSpacing": "0px" },
+      "$description": "区块标签、菜单项、日期"
+    },
+    "label-s": {
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "11px", "fontWeight": 500, "lineHeight": "15px", "letterSpacing": "0.44px" },
+      "$description": "眉标（+0.04em）"
+    },
+    "caption": {
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "11px", "fontWeight": 400, "lineHeight": "15px", "letterSpacing": "0px" },
+      "$description": "辅助说明、计数"
+    },
+    "num-m": {
+      "$value": { "fontFamily": "Inter", "fontSize": "15px", "fontWeight": 600, "lineHeight": "18px", "letterSpacing": "0px" },
+      "$description": "日期数字、计数、徽标"
+    },
+    "num-s": {
+      "$value": { "fontFamily": "Inter", "fontSize": "13px", "fontWeight": 500, "lineHeight": "18px", "letterSpacing": "0px" },
+      "$description": "时间列、进度数字"
+    },
+    "button": {
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "15px", "fontWeight": 500, "lineHeight": "20px", "letterSpacing": "0px" },
+      "$description": "按钮文字"
+    }
+  },
+
+  "effect": {
+    "shadow": {
+      "$type": "shadow",
+      "card": { "$value": { "color": "#2F2C280F", "offsetX": "0px", "offsetY": "4px", "blur": "16px", "spread": "0px" } },
+      "overlay": { "$value": { "color": "#2F2C281A", "offsetX": "0px", "offsetY": "8px", "blur": "24px", "spread": "0px" } },
+      "drag": { "$value": { "color": "#2F2C2824", "offsetX": "0px", "offsetY": "10px", "blur": "28px", "spread": "0px" } }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "周罗盘 Tokens · Weekly Compass",
+  "id": "weekly-compass-design-tokens",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "capabilities": [],
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

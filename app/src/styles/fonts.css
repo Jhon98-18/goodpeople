@@ -1,0 +1,60 @@
+/**
+ * Embedded fonts — HarmonyOS Sans SC（正文）+ Inter（数字）+ Caveat（手写眉标）
+ * License: src/static/fonts/NOTICE.txt
+ *
+ * 路径用 /static/...（uni-app 把 src/static 原样拷到运行根目录）。
+ * App 端另在 App.vue 用 loadFontFace 再注册一遍，避免 WebView 未吃到 @font-face。
+ *
+ * 不要依赖系统里的 Segoe Script / Noto / ZCOOL：H5（Windows）有、App 没有，观感会漂。
+ */
+
+@font-face {
+  font-family: 'Caveat';
+  src: url('/static/fonts/caveat/Caveat-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  src: url('/static/fonts/harmony/HarmonyOS_SansSC_Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  src: url('/static/fonts/harmony/HarmonyOS_SansSC_Semibold.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  src: url('/static/fonts/harmony/HarmonyOS_SansSC_Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  src: url('/static/fonts/harmony/HarmonyOS_SansSC_Semibold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* App WebView 对 woff2 不稳：ttf 优先，H5 仍可用 woff2 */
+@font-face {
+  font-family: 'Inter';
+  src:
+    url('/static/fonts/inter/Inter-Variable.ttf') format('truetype'),
+    url('/static/fonts/inter/Inter-Regular.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

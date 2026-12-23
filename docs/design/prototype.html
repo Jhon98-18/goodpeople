@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周罗盘 Weekly Compass · 现行原型</title>
+<style>
+:root {
+  --bg: #FCF9F4;
+  --surface: #FFFFFF;
+  --sage: #DCE6D4;
+  --sage-2: #CADCAB;
+  --primary: #A7C08F;
+  --script: #506747;
+  --muted: #5F5A52;
+  --text: #2F2C28;
+  --text-2: #5C584F;
+  --line: #E4E0D6;
+  --chip: #F6F4EE;
+  --tab-on: #7E9A6A;
+  --role-0: #E8A87C;
+  --role-1: #D4B56A;
+  --role-2: #7A9E8E;
+  --role-3: #6B8FA3;
+  --role-4: #C5B4E3;
+  --danger: #8F6A58;
+  --phone-w: 390px;
+  --phone-h: 844px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", sans-serif;
+  background: #E8E2D6;
+  color: var(--text);
+}
+.studio {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  padding: 28px;
+}
+.notes {
+  background: #F7F3EA;
+  border-radius: 20px;
+  padding: 22px 20px;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.notes h1 { margin: 0 0 8px; font-size: 20px; color: var(--text); }
+.notes p { margin: 0 0 12px; }
+.notes ul { margin: 0; padding-left: 18px; }
+.notes li { margin: 4px 0; }
+.stage { display: flex; justify-content: center; align-items: flex-start; }
+.phone {
+  width: var(--phone-w);
+  height: var(--phone-h);
+  background: var(--bg);
+  border-radius: 36px;
+  box-shadow: 0 24px 60px rgba(70, 58, 40, .18);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.status {
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.page {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 24px 18px;
+}
+.page::-webkit-scrollbar { width: 0; }
+.script {
+  display: block;
+  font-family: Caveat, "Segoe Script", cursive;
+  font-size: 25px;
+  color: var(--script);
+  line-height: 1.1;
+}
+.title { display: block; font-size: 28px; font-weight: 500; letter-spacing: .5px; }
+.range-row, .day-nav {
+  display: flex; align-items: center; gap: 6px; margin: 8px 0 10px;
+}
+.shift {
+  width: 26px; height: 26px; border: 0; border-radius: 50%;
+  background: var(--sage); color: var(--script); cursor: pointer;
+}
+.range { flex: 1; text-align: center; font-size: 11px; color: var(--muted); }
+.chip-btn {
+  border: 0; background: var(--chip); color: var(--script);
+  border-radius: 999px; padding: 6px 10px; font-size: 11px; cursor: pointer;
+}
+.date-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; }
+.date-head span:last-child { font-size: 11px; color: var(--muted); }
+.days { display: flex; gap: 5px; }
+.day {
+  flex: 1; height: 72px; border: 0; border-radius: 16px; background: var(--chip);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  cursor: pointer; color: var(--text);
+}
+.day.on { background: var(--sage-2); }
+.day .dow { font-size: 11px; color: var(--muted); }
+.day.on .dow { color: var(--script); }
+.day .num { font-family: Caveat, cursive; font-size: 24px; line-height: 1; }
+.day .dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+.day.has .dot { background: var(--script); }
+.hint { text-align: center; font-size: 11px; color: var(--muted); margin: 8px 0 16px; }
+.hero {
+  display: flex; align-items: center; gap: 4px;
+  min-height: 164px; padding: 16px 12px 16px 22px;
+  border-radius: 22px; background: var(--sage); margin-bottom: 16px;
+}
+.hero h2 { margin: 0; font-size: 23px; line-height: 1.35; color: #3E4B40; font-weight: 500; }
+.hero p { margin: 8px 0; font-size: 11px; color: #526A49; }
+.hero .prog { font-size: 11px; color: #526A49; display: flex; justify-content: space-between; }
+.track { height: 3px; background: #C7D5BE; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.track i { display: block; height: 100%; background: #667E5C; width: 0; }
+.hero svg { width: 130px; height: 134px; flex: none; }
+.sec { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.sec b { font-weight: 500; font-size: 16px; }
+.sec em { font-style: normal; font-family: Caveat, cursive; color: var(--script); }
+.role {
+  background: var(--sage); border-radius: 16px; padding: 10px 10px 8px; margin-bottom: 10px;
+}
+.role-h { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.role-id { display: flex; align-items: center; gap: 6px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; }
+.frac { font-size: 12px; color: var(--muted); }
+.task, .add-row, .inbox, .slot, .role-card, .sheet, .add-card {
+  background: var(--surface);
+}
+.task {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 40px; border-radius: 12px; padding: 6px 8px; margin-top: 8px;
+}
+.task.done .ttl { text-decoration: line-through; color: var(--muted); }
+.check {
+  width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #B7C4AE; background: #fff; cursor: pointer;
+}
+.task.done .check { background: var(--primary); border-color: var(--primary); }
+.ttl { flex: 1; font-size: 13px; cursor: text; }
+.tags { display: flex; gap: 4px; }
+.tag { font-size: 10px; background: var(--chip); color: var(--script); border-radius: 999px; padding: 2px 6px; }
+.mini { border: 0; background: transparent; color: var(--script); font-size: 11px; cursor: pointer; }
+.add-row {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px;
+  border-radius: 999px; padding: 4px 4px 4px 12px;
+}
+.add-row input, .sheet input, .add-card input, .add-card textarea, .role-card input, .role-card textarea {
+  flex: 1; border: 0; outline: none; background: transparent; font: inherit; font-size: 13px;
+}
+.plus {
+  width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--sage-2); color: var(--script); cursor: pointer;
+}
+.fab-wrap { display: flex; justify-content: center; padding: 8px 0 4px; }
+.fab {
+  border: 0; background: var(--primary); color: #333; border-radius: 999px;
+  padding: 8px 16px; font-size: 13px; cursor: pointer;
+}
+.today-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.back { border: 0; background: transparent; color: var(--script); cursor: pointer; font-size: 12px; margin-top: 18px; }
+.hint-date { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.prog-row { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 6px; font-size: 12px; color: var(--text-2); }
+.inbox { border: 1.5px dashed #D5D0C4; border-radius: 16px; padding: 10px; margin-bottom: 14px; }
+.inbox.hover, .slot.hover, .day.hover, .role.hover { outline: 2px solid var(--primary); }
+.inbox-h { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); }
+.pill { background: var(--chip); border-radius: 999px; padding: 1px 7px; font-size: 11px; }
+.empty { text-align: center; color: var(--muted); font-size: 12px; padding: 12px 0; }
+.sched-h { display: flex; justify-content: space-between; margin: 4px 0 8px; }
+.hour { display: flex; gap: 8px; min-height: 44px; position: relative; }
+.hour .lab { width: 38px; text-align: right; font-size: 11px; color: var(--muted); padding-top: 8px; }
+.slot { flex: 1; border-radius: 12px; min-height: 40px; padding: 4px; }
+.slot-empty {
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--muted); font-size: 12px; padding: 8px; cursor: pointer;
+}
+.now { position: absolute; left: 46px; right: 0; height: 0; pointer-events: none; }
+.now i { display: block; height: 1px; background: #C45C4A; }
+.now span {
+  position: absolute; right: 0; top: -9px; background: #C45C4A; color: #fff;
+  font-size: 10px; border-radius: 999px; padding: 1px 6px;
+}
+.close-card { margin: 16px 0 8px; }
+.close-card b { display: block; font-size: 14px; }
+.close-card span { font-size: 12px; color: var(--muted); }
+.roles-h p { margin: 6px 0 12px; font-size: 12px; color: var(--text-2); }
+.summary { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.role-card { border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+.role-card.paused { opacity: .62; }
+.role-row { display: flex; gap: 10px; }
+.avatar {
+  width: 42px; height: 42px; border-radius: 14px; background: var(--sage);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.role-card h3 { margin: 0; font-size: 16px; font-weight: 500; display: flex; gap: 6px; align-items: center; }
+.badge { font-size: 10px; background: var(--chip); border-radius: 999px; padding: 1px 6px; color: var(--muted); }
+.goal, .meta { display: block; font-size: 12px; color: var(--text-2); margin-top: 3px; }
+.actions { margin-left: auto; display: flex; gap: 6px; align-items: flex-start; }
+.actions button, .more { border: 0; background: var(--chip); border-radius: 999px; padding: 4px 8px; cursor: pointer; font-size: 12px; }
+.templates, .archived { margin-top: 8px; }
+.templates button, .archived button {
+  width: 100%; text-align: left; border: 0; background: var(--chip); border-radius: 12px;
+  padding: 8px 10px; margin-top: 6px; cursor: pointer;
+}
+.add-card { border-radius: 16px; padding: 12px; margin-top: 10px; }
+.add-card textarea, .role-card textarea { width: 100%; min-height: 56px; resize: none; }
+.btn-row { display: flex; gap: 8px; margin-top: 8px; }
+.btn { border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.btn.ok { background: var(--primary); }
+.btn.ghost { background: var(--chip); }
+.tabbar {
+  height: 64px; display: flex; border-top: 1px solid var(--line); background: var(--bg);
+}
+.tab {
+  flex: 1; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px;
+}
+.tab.on { color: var(--tab-on); }
+.tab .ico { display: block; font-size: 16px; margin-bottom: 2px; }
+.tab.on .pip { display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--tab-on); margin: 3px auto 0; }
+.pip { display: none; }
+.mask {
+  position: absolute; inset: 0; background: rgba(47, 44, 40, .28);
+  display: none; align-items: flex-end;
+}
+.mask.show { display: flex; }
+.sheet { width: 100%; border-radius: 20px 20px 0 0; padding: 16px 16px 20px; }
+.sheet h3 { margin: 0 0 8px; font-size: 16px; }
+.sheet .row { display: flex; gap: 8px; align-items: center; padding: 8px 0; cursor: pointer; }
+.box { width: 16px; height: 16px; border: 1.5px solid #B7C4AE; border-radius: 4px; }
+.box.on { background: var(--primary); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chips button { border: 0; background: var(--chip); border-radius: 999px; padding: 5px 10px; cursor: pointer; }
+.chips button.on { background: var(--sage-2); color: var(--script); }
+.toast {
+  position: absolute; left: 50%; bottom: 78px; transform: translateX(-50%);
+  background: #333; color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 12px;
+  display: none; white-space: nowrap;
+}
+.toast.show { display: block; }
+.menu {
+  position: absolute; right: 28px; background: #fff; border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12); display: none; z-index: 5; overflow: hidden;
+}
+.menu.show { display: block; }
+.menu button { display: block; width: 120px; border: 0; background: #fff; padding: 10px 12px; text-align: left; cursor: pointer; }
+@media (max-width: 860px) {
+  .studio { grid-template-columns: 1fr; }
+  .notes { order: 2; }
+}
+</style>
+</head>
+<body>
+<div class="studio">
+  <aside class="notes">
+    <h1>周罗盘现行原型</h1>
+    <p>按当前 App 功能重做，不再沿用 v0.1 蓝色稿。默认打开今天所在周。</p>
+    <ul>
+      <li>本周：翻周、日期条点进今日、角色分组要务</li>
+      <li>排期：改期或拖到某一天，周要务本身保留</li>
+      <li>带到下周：默认勾选未完成项</li>
+      <li>今日：收集箱、8:00–20:00、现在线、跨小时</li>
+      <li>角色：编辑、停用、归档、删除，统计跟当前查看周</li>
+    </ul>
+  </aside>
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div class="status" id="navTitle">本周</div>
+      <main class="page" id="page"></main>
+      <nav class="tabbar">
+        <button class="tab" data-tab="week"><span class="ico">▦</span>本周<span class="pip"></span></button>
+        <button class="tab" data-tab="today"><span class="ico">☼</span>今日<span class="pip"></span></button>
+        <button class="tab" data-tab="roles"><span class="ico">❀</span>角色<span class="pip"></span></button>
+      </nav>
+      <div class="mask" id="mask"></div>
+      <div class="toast" id="toast"></div>
+      <div class="menu" id="menu"></div>
+    </div>
+  </div>
+</div>
+<script>
+const WEEKDAYS = ['一','二','三','四','五','六','日'];
+const ROLE_COLORS = ['#E8A87C','#D4B56A','#7A9E8E','#6B8FA3','#C5B4E3'];
+const ANIMALS = { cat: '🐱', elephant: '🐘', beaver: '🦫' };
+const SEEDS = [
+  { name: '个人', goal: '每周至少3天的锻炼时间', avatar: 'cat' },
+  { name: '家人', goal: '每周留出陪伴家人的时间', avatar: 'elephant' },
+  { name: '员工', goal: '推进本周重点工作，并守住下班边界', avatar: 'beaver' },
+];
+
+const pad = n => String(n).padStart(2, '0');
+const formatDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseDate = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const todayStr = () => formatDate(new Date());
+function getWeekKey(date = new Date()) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = d.getDay();
+  d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
+  return formatDate(d);
+}
+function getWeekDates(weekKey) {
+  const monday = parseDate(weekKey);
+  return Array.from({ length: 7 }, (_, i) => { const d = new Date(monday); d.setDate(monday.getDate() + i); return d; });
+}
+function shiftDate(dateStr, delta) { const d = parseDate(dateStr); d.setDate(d.getDate() + delta); return formatDate(d); }
+function weekRangeText(weekKey) {
+  const dates = getWeekDates(weekKey);
+  const a = dates[0], b = dates[6];
+  if (a.getMonth() === b.getMonth()) return `${a.getFullYear()} 年 ${a.getMonth()+1} 月 ${a.getDate()} 日 — ${b.getDate()} 日`;
+  return `${a.getFullYear()} 年 ${a.getMonth()+1} 月 ${a.getDate()} 日 — ${b.getMonth()+1} 月 ${b.getDate()} 日`;
+}
+const uid = () => Math.random().toString(36).slice(2, 9);
+
+const state = {
+  tab: 'week',
+  focusDate: todayStr(),
+  roles: SEEDS.map((s, i) => ({ id: 'r'+i, name: s.name, goal: s.goal, colorIndex: i, avatar: s.avatar, status: 'active' })),
+  weekly: [],
+  daily: [],
+  expanded: {},
+  addingHour: null,
+};
+
+const $ = id => document.getElementById(id);
+const page = $('page');
+const toastEl = $('toast');
+let toastTimer;
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
+function weekKey() { return getWeekKey(parseDate(state.focusDate)); }
+function activeRoles() { return state.roles.filter(r => r.status === 'active'); }
+function listedRoles() { return state.roles.filter(r => r.status !== 'archived'); }
+function archivedRoles() { return state.roles.filter(r => r.status === 'archived'); }
+function roleById(id) { return state.roles.find(r => r.id === id); }
+function weeklyOf(roleId) { return state.weekly.filter(t => t.roleId === roleId && t.weekKey === weekKey()); }
+function weekTasks() { return state.weekly.filter(t => t.weekKey === weekKey()); }
+function dayTasks(date) { return state.daily.filter(t => t.date === date); }
+function pendingOf(date) { return dayTasks(date).filter(t => t.hour == null); }
+function hourTasks(date, hour) { return dayTasks(date).filter(t => t.hour === hour); }
+function covering(date, hour) {
+  return dayTasks(date).find(t => t.hour != null && t.hour < hour && t.hour + (t.span || 1) > hour);
+}
+function dayTags(weeklyId) {
+  return getWeekDates(weekKey()).map((d, i) => state.daily.some(t => t.weeklyTaskId === weeklyId && t.date === formatDate(d)) ? '周'+WEEKDAYS[i] : null).filter(Boolean);
+}
+function progress(tasks) { return { done: tasks.filter(t => t.done).length, total: tasks.length }; }
+function hint(done, total, empty) { return total ? `${done} / ${total}` : empty; }
+function isExpanded(roleId) {
+  if (state.expanded[roleId] !== undefined) return state.expanded[roleId];
+  return weeklyOf(roleId).length > 0;
+}
+
+function scheduleWeekly(taskId, date) {
+  const weekly = state.weekly.find(t => t.id === taskId);
+  if (!weekly) return;
+  if (state.daily.some(t => t.weeklyTaskId === taskId && t.date === date)) {
+    toast('该天已安排过这条要务');
+    return;
+  }
+  state.daily.push({ id: uid(), roleId: weekly.roleId, date, hour: null, span: 1, title: weekly.title, done: false, weeklyTaskId: weekly.id });
+  const idx = getWeekDates(weekKey()).findIndex(d => formatDate(d) === date);
+  toast('已安排到周' + WEEKDAYS[idx]);
+  render();
+}
+
+function render() {
+  document.querySelectorAll('.tab').forEach(btn => btn.classList.toggle('on', btn.dataset.tab === state.tab));
+  $('navTitle').textContent = state.tab === 'week' ? '本周' : state.tab === 'today' ? '今日' : '角色';
+  if (state.tab === 'week') renderWeek();
+  else if (state.tab === 'today') renderToday();
+  else renderRoles();
+}
+
+function renderWeek() {
+  const dates = getWeekDates(weekKey());
+  const wp = progress(weekTasks());
+  page.innerHTML = `
+    <span class="script">Weekly Focus</span>
+    <span class="title">本周要务</span>
+    <div class="range-row">
+      <button class="shift" data-week="-1">‹</button>
+      <div class="range">${weekRangeText(weekKey())}</div>
+      <button class="shift" data-week="1">›</button>
+      <button class="chip-btn" id="carryBtn">带到下周</button>
+    </div>
+    <div class="date-head"><span>留给哪一天？</span><span>把要务放进这一周</span></div>
+    <div class="days">
+      ${dates.map((d, i) => {
+        const key = formatDate(d);
+        const has = dayTasks(key).length > 0;
+        return `<button class="day ${state.focusDate===key?'on':''} ${has?'has':''}" data-day="${key}" data-drop-day="${key}">
+          <span class="dow">周${WEEKDAYS[i]}</span><span class="num">${d.getDate()}</span><span class="dot"></span>
+        </button>`;
+      }).join('')}
+    </div>
+    <div class="hint">周一至周日 · 把要务放进这一周</div>
+    <section class="hero">
+      <div>
+        <h2>把日子，种成花</h2>
+        <p>不必匆忙，每一步都算数。</p>
+        <div class="prog"><span>${wp.total ? '本周已完成' : '本周还空着'}</span><b>${hint(wp.done, wp.total, '先写一件')}</b></div>
+        <div class="track"><i style="width:${wp.total ? (wp.done/wp.total*100) : 0}%"></i></div>
+      </div>
+      ${catSvg()}
+    </section>
+    <div class="sec"><b>给每个角色，一点时间</b><em>${activeRoles().length} roles</em></div>
+    ${activeRoles().length ? activeRoles().map(roleCardWeek).join('') : `<div class="empty">还没有角色，先去添加一个吧<br><button class="btn ok" id="goRoles">去添加角色</button></div>`}
+    <div class="fab-wrap"><button class="fab" id="quickBtn">＋ 记一件</button></div>
+  `;
+  bindWeek();
+}
+
+function roleCardWeek(role) {
+  const tasks = weeklyOf(role.id);
+  const st = progress(tasks);
+  const open = isExpanded(role.id);
+  return `<section class="role" data-drop-role="${role.id}">
+    <div class="role-h" data-toggle-role="${role.id}">
+      <div class="role-id"><span class="dot" style="background:${ROLE_COLORS[role.colorIndex]}"></span>${ANIMALS[role.avatar] || '❀'} <b>${role.name}</b></div>
+      <span class="frac">${hint(st.done, st.total, '待写')}</span>
+    </div>
+    ${open ? tasks.map(t => `
+      <div class="task ${t.done?'done':''}" draggable="true" data-weekly="${t.id}">
+        <button class="check" data-toggle-weekly="${t.id}"></button>
+        <span class="ttl" data-edit-weekly="${t.id}">${t.title}</span>
+        <span class="tags">${dayTags(t.id).map(x => `<span class="tag">${x}</span>`).join('')}</span>
+        ${t.done ? '' : `<button class="mini" data-sched-weekly="${t.id}">改期</button>`}
+        <button class="mini" data-del-weekly="${t.id}">删除</button>
+      </div>`).join('') : ''}
+    ${open || !tasks.length ? `<div class="add-row"><input data-add-weekly="${role.id}" placeholder="添加本周要务"><button class="plus" data-add-weekly-btn="${role.id}">+</button></div>` : ''}
+  </section>`;
+}
+
+function renderToday() {
+  const date = state.focusDate;
+  const d = parseDate(date);
+  const dates = getWeekDates(getWeekKey(d));
+  const tasks = dayTasks(date);
+  const pending = pendingOf(date);
+  const st = progress(tasks);
+  const now = new Date();
+  page.innerHTML = `
+    <div class="today-head">
+      <div>
+        <span class="script">A little, every day</span>
+        <span class="title">今日要务</span>
+        <span class="hint-date">${d.getMonth()+1}月${d.getDate()}日 · 周${'日一二三四五六'[d.getDay()]}</span>
+      </div>
+      <button class="back" id="goWeek">回到本周</button>
+    </div>
+    <div class="day-nav">
+      <button class="shift" data-dayshift="-7">‹</button>
+      <div class="days" style="flex:1">
+        ${dates.map((day, i) => {
+          const key = formatDate(day);
+          return `<button class="day ${date===key?'on':''} ${dayTasks(key).length?'has':''}" data-pick="${key}">
+            <span class="dow">周${WEEKDAYS[i]}</span><span class="num">${day.getDate()}</span><span class="dot"></span>
+          </button>`;
+        }).join('')}
+      </div>
+      <button class="shift" data-dayshift="7">›</button>
+    </div>
+    <div class="prog-row">
+      <span>${st.total ? `${st.done} / ${st.total} 件已完成` : '今天还没有要务，先记一件'}</span>
+      <button class="chip-btn" id="todayQuick">＋ 记一件</button>
+    </div>
+    ${st.total ? `<div class="track"><i style="width:${Math.round(st.done/st.total*100)}%"></i></div>` : ''}
+    <section class="inbox" data-drop-pending="1">
+      <div class="inbox-h"><span>待排期 · 收集箱</span>${pending.length ? `<span class="pill">${pending.length}</span>` : ''}</div>
+      ${pending.length ? pending.map(taskRowDaily).join('') : `<div class="empty">这一角还空着<br>先把今天要做的事放进来吧</div>`}
+      <div class="add-row"><input id="pendingInput" placeholder="添加今日事项"><button class="plus" id="pendingAdd">+</button></div>
+    </section>
+    <div class="sched-h"><b>今日的时间，慢慢用</b><em class="script" style="font-size:16px">pace yourself</em></div>
+    ${Array.from({length: 13}, (_, i) => i + 8).map(hour => hourRow(date, hour, now)).join('')}
+    <div class="close-card"><b>今日小结</b><span>${st.total ? `完成 ${st.done} / ${st.total} · 待排 ${pending.length}` : '今天还留着空白，随时可以收口'}</span></div>
+  `;
+  bindToday();
+}
+
+function taskRowDaily(t) {
+  const role = roleById(t.roleId);
+  return `<div class="task ${t.done?'done':''}" draggable="true" data-daily="${t.id}">
+    <button class="check" data-toggle-daily="${t.id}"></button>
+    <span class="ttl">${t.title}</span>
+    ${role ? `<span class="tag">${role.name}</span>` : ''}
+    ${t.hour != null ? `<button class="mini" data-span="${t.id}">${t.span || 1} 小时</button>` : `<button class="mini" data-arrange="${t.id}">安排时间</button>`}
+    <button class="mini" data-del-daily="${t.id}">删除</button>
+  </div>`;
+}
+
+function hourRow(date, hour, now) {
+  const cover = covering(date, hour);
+  const tasks = hourTasks(date, hour);
+  const pending = pendingOf(date);
+  const isNow = date === todayStr() && now.getHours() === hour;
+  let body = '';
+  if (cover) body = `<div class="slot-empty"><span>延续 · ${cover.title}</span></div>`;
+  else if (state.addingHour === hour) body = `<div class="add-row"><input id="hourInput" placeholder="输入约会或任务"><button class="btn ok" id="hourOk">确定</button></div>`;
+  else if (!tasks.length) body = `<div class="slot-empty" data-slot-add="${hour}"><span>${hour===12||hour===13?'午间休息，好好吃饭':hour<=9?'慢慢开始':'留一点空白'}</span><span>${pending.length?'排入收集箱':'+ 排入'}</span></div>`;
+  else body = tasks.map(taskRowDaily).join('') + `<button class="mini" data-slot-add="${hour}">+ 再排一件</button>`;
+  return `<div class="hour">
+    <div class="lab">${hour}:00</div>
+    <div class="slot" data-drop-hour="${hour}">${body}
+      ${isNow ? `<div class="now" style="top:${(now.getMinutes()/60)*100}%"><i></i><span>现在 ${pad(now.getHours())}:${pad(now.getMinutes())}</span></div>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderRoles() {
+  const roles = listedRoles();
+  const wp = progress(weekTasks());
+  page.innerHTML = `
+    <div class="roles-h">
+      <span class="script">All the sides of me</span>
+      <span class="title">角色管理</span>
+      <p>生活不止一种身份，每一面都值得被照顾。</p>
+    </div>
+    ${roles.length ? `<div class="summary"><div><b>我的 ${roles.length} 个角色</b><div class="meta">${wp.total ? `本周 ${wp.total} 件要务，已完成 ${wp.done} 件` : '本周还没有要务，先去写一件'}</div></div><button class="chip-btn" id="openAdd">＋ 添加角色</button></div>` : ''}
+    ${roles.map(role => `
+      <article class="role-card ${role.status==='paused'?'paused':''}">
+        ${state.editingRole === role.id ? `
+          <input id="editName" value="${role.name}">
+          <textarea id="editGoal">${role.goal || ''}</textarea>
+          <div class="btn-row"><button class="btn ok" data-save-role="${role.id}">保存</button><button class="btn ghost" id="cancelEdit">取消</button></div>
+        ` : `
+          <div class="role-row">
+            <div class="avatar">${ANIMALS[role.avatar] || '❀'}</div>
+            <div>
+              <h3><span class="dot" style="background:${ROLE_COLORS[role.colorIndex]}"></span>${role.name}${role.status==='paused'?'<span class="badge">已停用</span>':''}</h3>
+              <span class="goal">${role.goal || '还没写下这个角色想守住的事'}</span>
+              <span class="meta">计划 ${progress(weeklyOf(role.id)).total} · 完成 ${progress(weeklyOf(role.id)).done} · 已排入 ${state.daily.filter(t => t.roleId===role.id && getWeekDates(weekKey()).some(d => formatDate(d)===t.date) && t.hour != null).length}</span>
+            </div>
+            <div class="actions">
+              <button data-edit-role="${role.id}">编辑</button>
+              <button class="more" data-more="${role.id}">···</button>
+            </div>
+          </div>`}
+      </article>`).join('')}
+    ${!roles.length ? `<div class="empty">还没有角色，可以从下面的模板开始</div>` : ''}
+    ${(!roles.length || roles.length < 3) ? `<div class="templates"><div class="meta">温和建议，不会覆盖已有角色</div>${SEEDS.map(s => `<button data-seed="${s.name}">${s.name}<div class="meta">${s.goal}</div></button>`).join('')}</div>` : ''}
+    ${roles.length >= 5 ? `<div class="meta">角色建议不超过 5 个，仍可继续添加。</div>` : ''}
+    ${state.addOpen || !roles.length ? `<div class="add-card"><b>添加角色</b><input id="newName" placeholder="如：自我照顾、认真工作"><textarea id="newGoal" placeholder="这个角色想守住的原则（可选）"></textarea><div class="btn-row"><button class="btn ok" id="saveNew">添加</button>${roles.length?'<button class="btn ghost" id="cancelAdd">取消</button>':''}</div></div>` : ''}
+    ${archivedRoles().length ? `<div class="archived"><button id="toggleArch">${state.showArchived ? '收起已归档' : '已归档 ' + archivedRoles().length}</button>${state.showArchived ? archivedRoles().map(r => `<div class="summary"><span>${r.name}</span><button class="chip-btn" data-restore="${r.id}">恢复</button></div>`).join('') : ''}</div>` : ''}
+  `;
+  bindRoles();
+}
+
+function bindWeek() {
+  page.querySelectorAll('[data-week]').forEach(btn => btn.onclick = () => {
+    const next = parseDate(weekKey()); next.setDate(next.getDate() + Number(btn.dataset.week) * 7);
+    const offset = (parseDate(state.focusDate) - parseDate(weekKey())) / 86400000;
+    next.setDate(next.getDate() + offset);
+    state.focusDate = formatDate(next); render();
+  });
+  page.querySelectorAll('[data-day]').forEach(btn => btn.onclick = () => { state.focusDate = btn.dataset.day; state.tab = 'today'; render(); });
+  page.querySelectorAll('[data-toggle-role]').forEach(el => el.onclick = () => { state.expanded[el.dataset.toggleRole] = !isExpanded(el.dataset.toggleRole); render(); });
+  page.querySelectorAll('[data-toggle-weekly]').forEach(btn => btn.onclick = e => { e.stopPropagation(); const t = state.weekly.find(x => x.id === btn.dataset.toggleWeekly); t.done = !t.done; render(); });
+  page.querySelectorAll('[data-del-weekly]').forEach(btn => btn.onclick = () => { state.weekly = state.weekly.filter(t => t.id !== btn.dataset.delWeekly); render(); });
+  page.querySelectorAll('[data-add-weekly-btn]').forEach(btn => btn.onclick = () => addWeekly(btn.dataset.addWeeklyBtn));
+  page.querySelectorAll('[data-add-weekly]').forEach(inp => inp.onkeydown = e => { if (e.key === 'Enter') addWeekly(inp.dataset.addWeekly); });
+  page.querySelectorAll('[data-sched-weekly]').forEach(btn => btn.onclick = () => openScheduleWeekly(btn.dataset.schedWeekly));
+  page.querySelectorAll('[data-weekly]').forEach(el => {
+    el.ondragstart = e => e.dataTransfer.setData('text/weekly', el.dataset.weekly);
+  });
+  page.querySelectorAll('[data-drop-day]').forEach(el => bindDrop(el, data => { if (data.weekly) scheduleWeekly(data.weekly, el.dataset.dropDay); }));
+  page.querySelectorAll('[data-drop-role]').forEach(el => bindDrop(el, data => {
+    if (!data.weekly) return;
+    const t = state.weekly.find(x => x.id === data.weekly);
+    if (t) { t.roleId = el.dataset.dropRole; render(); }
+  }));
+  const carry = $('carryBtn'); if (carry) carry.onclick = openCarry;
+  const quick = $('quickBtn'); if (quick) quick.onclick = () => activeRoles().length ? openQuick() : (state.tab = 'roles', render());
+  const goRoles = $('goRoles'); if (goRoles) goRoles.onclick = () => { state.tab = 'roles'; render(); };
+}
+
+function addWeekly(roleId) {
+  const inp = page.querySelector(`[data-add-weekly="${roleId}"]`);
+  const title = inp && inp.value.trim();
+  if (!title) return;
+  state.weekly.push({ id: uid(), roleId, weekKey: weekKey(), title, done: false });
+  state.expanded[roleId] = true;
+  render();
+}
+
+function bindToday() {
+  $('goWeek').onclick = () => { state.tab = 'week'; render(); };
+  page.querySelectorAll('[data-pick]').forEach(btn => btn.onclick = () => { state.focusDate = btn.dataset.pick; render(); });
+  page.querySelectorAll('[data-dayshift]').forEach(btn => btn.onclick = () => { state.focusDate = shiftDate(state.focusDate, Number(btn.dataset.dayshift)); render(); });
+  page.querySelectorAll('[data-toggle-daily]').forEach(btn => btn.onclick = () => { const t = state.daily.find(x => x.id === btn.dataset.toggleDaily); t.done = !t.done; render(); });
+  page.querySelectorAll('[data-del-daily]').forEach(btn => btn.onclick = () => { state.daily = state.daily.filter(t => t.id !== btn.dataset.delDaily); render(); });
+  page.querySelectorAll('[data-span]').forEach(btn => btn.onclick = () => { const t = state.daily.find(x => x.id === btn.dataset.span); t.span = (t.span || 1) >= 3 ? 1 : (t.span || 1) + 1; render(); });
+  page.querySelectorAll('[data-arrange]').forEach(btn => btn.onclick = () => openArrange(btn.dataset.arrange));
+  page.querySelectorAll('[data-daily]').forEach(el => el.ondragstart = e => e.dataTransfer.setData('text/daily', el.dataset.daily));
+  page.querySelectorAll('[data-drop-hour]').forEach(el => bindDrop(el, data => { if (data.daily) moveDaily(data.daily, Number(el.dataset.dropHour)); }));
+  const inbox = page.querySelector('[data-drop-pending]');
+  if (inbox) bindDrop(inbox, data => { if (data.daily) moveDaily(data.daily, null); });
+  $('pendingAdd').onclick = addPending;
+  $('pendingInput').onkeydown = e => { if (e.key === 'Enter') addPending(); };
+  $('todayQuick').onclick = () => { const title = prompt('先放进待分配'); if (title && title.trim()) { state.daily.push({ id: uid(), roleId: null, date: state.focusDate, hour: null, span: 1, title: title.trim(), done: false, weeklyTaskId: null }); render(); } };
+  page.querySelectorAll('[data-slot-add]').forEach(el => el.onclick = () => slotAdd(Number(el.dataset.slotAdd)));
+  const hourOk = $('hourOk'); if (hourOk) hourOk.onclick = submitHour;
+  const hourInput = $('hourInput'); if (hourInput) hourInput.onkeydown = e => { if (e.key === 'Enter') submitHour(); };
+}
+
+function addPending() {
+  const title = $('pendingInput').value.trim();
+  if (!title) return;
+  state.daily.push({ id: uid(), roleId: null, date: state.focusDate, hour: null, span: 1, title, done: false, weeklyTaskId: null });
+  render();
+}
+function moveDaily(id, hour) {
+  const t = state.daily.find(x => x.id === id);
+  if (!t) return;
+  t.hour = hour;
+  if (hour == null) t.span = 1;
+  render();
+}
+function slotAdd(hour) {
+  const pending = pendingOf(state.focusDate);
+  if (!pending.length) { state.addingHour = hour; render(); return; }
+  if (pending.length === 1) { moveDaily(pending[0].id, hour); return; }
+  openPickPending(hour);
+}
+function submitHour() {
+  const title = $('hourInput').value.trim();
+  if (!title) return;
+  state.daily.push({ id: uid(), roleId: null, date: state.focusDate, hour: state.addingHour, span: 1, title, done: false, weeklyTaskId: null });
+  state.addingHour = null;
+  render();
+}
+
+function bindRoles() {
+  const openAdd = $('openAdd'); if (openAdd) openAdd.onclick = () => { state.addOpen = true; render(); };
+  const cancelAdd = $('cancelAdd'); if (cancelAdd) cancelAdd.onclick = () => { state.addOpen = false; render(); };
+  const saveNew = $('saveNew'); if (saveNew) saveNew.onclick = addRole;
+  page.querySelectorAll('[data-edit-role]').forEach(btn => btn.onclick = () => { state.editingRole = btn.dataset.editRole; render(); });
+  const cancelEdit = $('cancelEdit'); if (cancelEdit) cancelEdit.onclick = () => { state.editingRole = null; render(); };
+  page.querySelectorAll('[data-save-role]').forEach(btn => btn.onclick = () => {
+    const role = roleById(btn.dataset.saveRole);
+    const name = $('editName').value.trim();
+    if (!name) return toast('角色名不能为空');
+    role.name = name; role.goal = $('editGoal').value.trim(); state.editingRole = null; render();
+  });
+  page.querySelectorAll('[data-more]').forEach(btn => btn.onclick = e => openMore(btn.dataset.more, e));
+  page.querySelectorAll('[data-seed]').forEach(btn => btn.onclick = () => applySeed(btn.dataset.seed));
+  const toggleArch = $('toggleArch'); if (toggleArch) toggleArch.onclick = () => { state.showArchived = !state.showArchived; render(); };
+  page.querySelectorAll('[data-restore]').forEach(btn => btn.onclick = () => { roleById(btn.dataset.restore).status = 'active'; render(); });
+}
+
+function addRole() {
+  const name = $('newName').value.trim();
+  if (!name) return toast('请输入角色名');
+  if (listedRoles().length >= 5) toast('角色多了会分散注意力，五个以内刚好');
+  state.roles.push({ id: uid(), name, goal: $('newGoal').value.trim(), colorIndex: listedRoles().length % 5, avatar: 'cat', status: 'active' });
+  state.addOpen = false; toast('已添加角色'); render();
+}
+function applySeed(name) {
+  if (state.roles.some(r => r.name === name && r.status !== 'archived')) return toast('这个角色已经在了');
+  const seed = SEEDS.find(s => s.name === name);
+  state.roles.push({ id: uid(), name: seed.name, goal: seed.goal, colorIndex: SEEDS.indexOf(seed), avatar: seed.avatar, status: 'active' });
+  toast('已加上「' + name + '」'); render();
+}
+
+function bindDrop(el, onDrop) {
+  el.ondragover = e => { e.preventDefault(); el.classList.add('hover'); };
+  el.ondragleave = () => el.classList.remove('hover');
+  el.ondrop = e => {
+    e.preventDefault(); el.classList.remove('hover');
+    onDrop({ weekly: e.dataTransfer.getData('text/weekly'), daily: e.dataTransfer.getData('text/daily') });
+  };
+}
+
+function openSheet(html) {
+  const mask = $('mask');
+  mask.innerHTML = `<div class="sheet">${html}</div>`;
+  mask.classList.add('show');
+  mask.onclick = e => { if (e.target === mask) closeSheet(); };
+}
+function closeSheet() { $('mask').classList.remove('show'); $('mask').innerHTML = ''; }
+
+function openCarry() {
+  const tasks = weekTasks();
+  const checked = Object.fromEntries(tasks.map(t => [t.id, !t.done]));
+  const draw = () => openSheet(`
+    <h3>带到下周</h3>
+    <p class="meta">默认勾选未完成项。带到下周后，本周记录仍会保留。</p>
+    ${tasks.length ? tasks.map(t => `<div class="row" data-check="${t.id}"><span class="box ${checked[t.id]?'on':''}"></span><div>${t.title}<div class="meta">${roleById(t.roleId)?.name || ''}${t.done?' · 已完成':''}</div></div></div>`).join('') : '<div class="empty">本周还没有要务可带</div>'}
+    <div class="btn-row"><button class="btn ghost" id="sheetCancel">取消</button><button class="btn ok" id="sheetOk">带到下周</button></div>
+  `);
+  draw();
+  $('mask').onclick = e => {
+    if (e.target.id === 'sheetCancel' || e.target === $('mask')) closeSheet();
+    const row = e.target.closest('[data-check]');
+    if (row) { checked[row.dataset.check] = !checked[row.dataset.check]; draw(); bindCarry(checked, tasks); }
+    if (e.target.id === 'sheetOk') confirmCarry(tasks.filter(t => checked[t.id]).map(t => t.id));
+  };
+  bindCarry(checked, tasks);
+}
+function bindCarry(checked, tasks) {
+  $('mask').onclick = e => {
+    if (e.target.id === 'sheetCancel' || e.target === $('mask')) closeSheet();
+    const row = e.target.closest('[data-check]');
+    if (row) { checked[row.dataset.check] = !checked[row.dataset.check]; openCarryRefresh(checked, tasks); }
+    if (e.target.id === 'sheetOk') confirmCarry(tasks.filter(t => checked[t.id]).map(t => t.id));
+  };
+}
+function openCarryRefresh(checked, tasks) {
+  openSheet(`
+    <h3>带到下周</h3>
+    <p class="meta">默认勾选未完成项。带到下周后，本周记录仍会保留。</p>
+    ${tasks.map(t => `<div class="row" data-check="${t.id}"><span class="box ${checked[t.id]?'on':''}"></span><div>${t.title}<div class="meta">${roleById(t.roleId)?.name || ''}${t.done?' · 已完成':''}</div></div></div>`).join('')}
+    <div class="btn-row"><button class="btn ghost" id="sheetCancel">取消</button><button class="btn ok" id="sheetOk">带到下周</button></div>
+  `);
+  bindCarry(checked, tasks);
+}
+function confirmCarry(ids) {
+  const nextMonday = parseDate(weekKey()); nextMonday.setDate(nextMonday.getDate() + 7);
+  const nextKey = formatDate(nextMonday);
+  ids.forEach(id => {
+    const t = state.weekly.find(x => x.id === id);
+    if (t) state.weekly.push({ id: uid(), roleId: t.roleId, weekKey: nextKey, title: t.title, done: false });
+  });
+  closeSheet(); toast(ids.length ? '已带到下周' : '没有勾选要务'); render();
+}
+
+function openQuick() {
+  let roleId = activeRoles()[0].id;
+  let date = state.focusDate;
+  const dates = getWeekDates(weekKey()).map((d, i) => ({ dateStr: formatDate(d), label: '周' + WEEKDAYS[i] }));
+  const draw = () => openSheet(`
+    <h3>记一件</h3>
+    <div class="meta">角色</div>
+    <div class="chips">${activeRoles().map(r => `<button data-role="${r.id}" class="${roleId===r.id?'on':''}">${r.name}</button>`).join('')}</div>
+    <div class="meta">日期</div>
+    <div class="chips">${dates.map(d => `<button data-date="${d.dateStr}" class="${date===d.dateStr?'on':''}">${d.label}</button>`).join('')}</div>
+    <div class="add-row"><input id="quickTitle" placeholder="写下这一件要务"></div>
+    <div class="btn-row"><button class="btn ghost" id="sheetCancel">取消</button><button class="btn ok" id="sheetOk">记下</button></div>
+  `);
+  draw();
+  const bind = () => {
+    $('mask').onclick = e => {
+      if (e.target.id === 'sheetCancel' || e.target === $('mask')) closeSheet();
+      if (e.target.dataset.role) { roleId = e.target.dataset.role; draw(); bind(); }
+      if (e.target.dataset.date) { date = e.target.dataset.date; draw(); bind(); }
+      if (e.target.id === 'sheetOk') {
+        const title = $('quickTitle').value.trim();
+        if (!title) return;
+        const weekly = { id: uid(), roleId, weekKey: weekKey(), title, done: false };
+        state.weekly.push(weekly);
+        state.daily.push({ id: uid(), roleId, date, hour: null, span: 1, title, done: false, weeklyTaskId: weekly.id });
+        state.focusDate = date; closeSheet(); toast('已记下'); render();
+      }
+    };
+  };
+  bind();
+}
+
+function openScheduleWeekly(id) {
+  openSheet(`<h3>改期</h3><div class="chips">${getWeekDates(weekKey()).map((d,i) => `<button data-date="${formatDate(d)}">周${WEEKDAYS[i]} · ${d.getDate()}日</button>`).join('')}</div>`);
+  $('mask').onclick = e => {
+    if (e.target === $('mask')) closeSheet();
+    if (e.target.dataset.date) { closeSheet(); scheduleWeekly(id, e.target.dataset.date); }
+  };
+}
+function openArrange(id) {
+  openSheet(`<h3>安排时间</h3><div class="chips">${Array.from({length:13},(_,i)=>i+8).map(h => `<button data-hour="${h}">${h}:00</button>`).join('')}</div>`);
+  $('mask').onclick = e => {
+    if (e.target === $('mask')) closeSheet();
+    if (e.target.dataset.hour) { closeSheet(); moveDaily(id, Number(e.target.dataset.hour)); }
+  };
+}
+function openPickPending(hour) {
+  const pending = pendingOf(state.focusDate);
+  openSheet(`<h3>排入收集箱</h3>${pending.map(t => `<div class="row" data-pick="${t.id}">${t.title}</div>`).join('')}`);
+  $('mask').onclick = e => {
+    if (e.target === $('mask')) closeSheet();
+    const row = e.target.closest('[data-pick]');
+    if (row) { closeSheet(); moveDaily(row.dataset.pick, hour); }
+  };
+}
+function openMore(id, ev) {
+  const role = roleById(id);
+  const menu = $('menu');
+  menu.innerHTML = `
+    <button data-act="pause">${role.status === 'paused' ? '重新启用' : '停用'}</button>
+    <button data-act="archive">归档</button>
+    <button data-act="delete">删除</button>`;
+  menu.style.top = (ev.clientY - $('phone').getBoundingClientRect().top) + 'px';
+  menu.classList.add('show');
+  menu.onclick = e => {
+    const act = e.target.dataset.act;
+    menu.classList.remove('show');
+    if (act === 'pause') { role.status = role.status === 'paused' ? 'active' : 'paused'; toast(role.status === 'paused' ? '已停用，本周先不出现' : '已重新启用'); render(); }
+    if (act === 'archive') { role.status = 'archived'; toast('已归档'); render(); }
+    if (act === 'delete' && confirm('确定删除「' + role.name + '」吗？')) {
+      state.roles = state.roles.filter(r => r.id !== id);
+      state.weekly = state.weekly.filter(t => t.roleId !== id);
+      render();
+    }
+  };
+}
+
+function catSvg() {
+  return `<svg viewBox="0 0 130 134" aria-hidden="true">
+    <ellipse cx="66.5" cy="118.5" rx="60.5" ry="7.5" fill="#CAD9BF"/>
+    <path d="M30 72C21 65 23 48 27 31L45 45C53 42 61 43 69 47L87 35C91 49 90 61 85 71C98 92 92 116 77 122H35C22 119 18 111 23 99C3 105 4 78 14 81C19 81 20 85 18 92C20 97 22 98 26 93Z" fill="#FAF8F0" stroke="#526A49" stroke-width="3"/>
+    <path d="M38 58c2 3 4 3 5 0M58 59c2 3 4 3 5 0M49 65h3l-1 4c-3 4-5 4-7 1m7-1c3 4 5 4 7 1M40 92l1 14M59 93l-1 13" fill="none" stroke="#526A49" stroke-width="1.7" stroke-linecap="round"/>
+    <ellipse cx="35" cy="76" rx="4" ry="2" fill="#E8D5CC"/>
+    <ellipse cx="66" cy="77" rx="4" ry="2" fill="#E8D5CC"/>
+    <path d="M103 121c6-24 7-48 3-71" fill="none" stroke="#526A49" stroke-width="2"/>
+    <path d="M102 119c-13-15-18-28-15-40 11 6 16 19 15 40z" fill="#FAF8F0" stroke="#526A49"/>
+    <path d="M105 113c13-10 19-21 18-32-10 4-16 14-18 32z" fill="#FAF8F0" stroke="#526A49"/>
+    <path d="M106 38c-7-14-10-15-11-5-7 5-5 10 4 14-5 12-3 15 6 8 5 12 8 11 9-3 10-1 11-4 3-10 4-12 2-16-6-10-2-2-4 2-5 8z" fill="#FFFEF9" stroke="#667E5C"/>
+    <circle cx="108" cy="46" r="4.5" fill="#DAC98C" stroke="#667E5C"/>
+    <path d="M45 21c-10-1-7-12 2-11 1-12 18-12 21-2 11-5 19 2 15 8 6 5 3 7-7 6z" fill="#FAF8F0" stroke="#667E5C"/>
+  </svg>`;
+}
+
+document.querySelectorAll('.tab').forEach(btn => btn.onclick = () => { state.tab = btn.dataset.tab; render(); });
+document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('[data-more]')) $('menu').classList.remove('show'); });
+render();
+</script>
+</body>
+</html>

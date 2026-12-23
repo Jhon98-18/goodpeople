@@ -1,0 +1,19 @@
+Illustrations — Weekly Compass
+================================
+
+Champagne-gold assets under this folder, used for empty states / subtle accents.
+
+| File | Source | License |
+|------|--------|---------|
+| stone-stack.svg/png | Iconify → Game Icons (`game-icons:stone-stack`) | CC BY 3.0 |
+| compass.svg/png | Iconify → Game Icons (`game-icons:compass`) | CC BY 3.0 |
+| mountain.svg/png | Iconify → Game Icons (`game-icons:mountain-cave`) | CC BY 3.0 |
+| sprout.svg/png | Iconify → Phosphor (`ph:plant-duotone`) | MIT |
+| inbox.svg/png | Iconify → Phosphor (`ph:tray-duotone`) | MIT |
+| meditation.svg/png | Iconify → Material Design Icons (`mdi:meditation`) | Apache 2.0 |
+| notebook.svg/png | Iconify → Phosphor (`ph:notebook-duotone`) | MIT |
+
+Color: recolored to brand champagne `#E8D5A3` via Iconify API.
+
+Attribution (CC BY 3.0 Game Icons): https://game-icons.net/
+Iconify: https://iconify.design/

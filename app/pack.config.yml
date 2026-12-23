@@ -1,0 +1,10 @@
+workDir: dist/pack
+android:
+  sdk: C:/Users/17988/AppData/Local/Android/Sdk
+  applicationId: com.weeklycompass.app
+  appKey: "REPLACE_AT_RUNTIME"
+  buildToolsVersion: "34.0.0"
+  keystore:
+    file: ./android-release.jks
+    alias: weeklycompass
+    password: weekly123

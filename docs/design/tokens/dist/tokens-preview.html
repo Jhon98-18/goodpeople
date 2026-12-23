@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周罗盘 · 设计令牌预览 v0.3.0</title>
+<style>
+/* 周罗盘 Weekly Compass · design tokens — 由 tokens.source.json 生成，勿手改 */
+/* version 0.3.0 · generated 2026-12-23 */
+:root, page {
+  /* ---- 原始色板 ---- */
+  --wc-color-cream-0: #FFFFFF;
+  --wc-color-cream-25: #F6F4EE;
+  --wc-color-cream-50: #FCF9F4;
+  --wc-color-cream-100: #F6F4EE;
+  --wc-color-cream-150: #E4E0D6;
+  --wc-color-cream-200: #E4E0D6;
+  --wc-color-cream-250: #D9DED2;
+  --wc-color-ink-400: #D9DED2;
+  --wc-color-ink-500: #5F5A52;
+  --wc-color-ink-550: #5F5A52;
+  --wc-color-ink-600: #5C584F;
+  --wc-color-ink-800: #333333;
+  --wc-color-ink-900: #2F2C28;
+  --wc-color-olive-50: #DCE6D4;
+  --wc-color-olive-100: #D3DFBA;
+  --wc-color-olive-200: #CADCAB;
+  --wc-color-olive-500: #A7C08F;
+  --wc-color-olive-600: #7E9A6A;
+  --wc-color-olive-700: #506747;
+  --wc-color-moss-50: #F6F4EE;
+  --wc-color-moss-100: #C7D5BE;
+  --wc-color-moss-500: #667E5C;
+  --wc-color-moss-700: #3E4B40;
+  --wc-color-clay-100: #F3E8E1;
+  --wc-color-clay-500: #8F6A58;
+  --wc-color-clay-900: #5A4034;
+
+  /* ---- 语义色 ---- */
+  --wc-bg-app: #FCF9F4;
+  --wc-bg-elevated: #FFFFFF;
+  --wc-bg-sunken: #F6F4EE;
+  --wc-bg-subtle: #E4E0D6;
+  --wc-bg-high: #F6F4EE;
+  --wc-text-primary: #2F2C28;
+  --wc-text-secondary: #5C584F;
+  --wc-text-meta: #5F5A52;
+  --wc-text-decorative: #5F5A52;
+  --wc-text-inverse: #FCF9F4;
+  --wc-border-hairline: #E4E0D6;
+  --wc-border-dashed: #D9DED2;
+  --wc-border-strong: #D9DED2;
+  --wc-accent-primary: #A7C08F;
+  --wc-accent-primary-ink: #333333;
+  --wc-accent-primary-soft: #D3DFBA;
+  --wc-accent-primary-soft-ink: #506747;
+  --wc-accent-brand-text: #506747;
+  --wc-accent-success: #667E5C;
+  --wc-accent-success-soft: #C7D5BE;
+  --wc-accent-success-text: #3E4B40;
+  --wc-accent-danger: #8F6A58;
+  --wc-accent-danger-soft: #F3E8E1;
+  --wc-accent-danger-text: #5A4034;
+  --wc-inverse-surface: #2F2C28;
+  --wc-inverse-on-surface: #FCF9F4;
+  --wc-overlay-scrim: #2F2C2852;
+  --wc-overlay-drop-tint: #A7C08F2E;
+  --wc-overlay-drop-tint-strong: #A7C08F52;
+  --wc-focus-ring: #506747;
+
+  /* ---- 角色色板 ---- */
+  --wc-role-0: #E8A87C;
+  --wc-role-0-wash-start: #D3DFBA;
+  --wc-role-0-wash-end: #D3DFBA;
+  --wc-role-0-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-1: #D4B56A;
+  --wc-role-1-wash-start: #D3DFBA;
+  --wc-role-1-wash-end: #D3DFBA;
+  --wc-role-1-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-2: #7A9E8E;
+  --wc-role-2-wash-start: #D3DFBA;
+  --wc-role-2-wash-end: #D3DFBA;
+  --wc-role-2-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-3: #6B8FA3;
+  --wc-role-3-wash-start: #D3DFBA;
+  --wc-role-3-wash-end: #D3DFBA;
+  --wc-role-3-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-4: #C5B4E3;
+  --wc-role-4-wash-start: #D3DFBA;
+  --wc-role-4-wash-end: #D3DFBA;
+  --wc-role-4-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+
+  /* ---- 间距 / 圆角 / 尺寸 / 描边 / 透明度 ---- */
+  --wc-space-0: 0px;
+  --wc-space-2: 2px;
+  --wc-space-4: 4px;
+  --wc-space-6: 6px;
+  --wc-space-8: 8px;
+  --wc-space-12: 12px;
+  --wc-space-16: 16px;
+  --wc-space-20: 20px;
+  --wc-space-24: 24px;
+  --wc-space-32: 32px;
+  --wc-space-40: 40px;
+  --wc-space-48: 48px;
+  --wc-space-56: 56px;
+  --wc-space-64: 64px;
+  --wc-space-80: 80px;
+  --wc-space-96: 96px;
+  --wc-radius-xs: 7px;
+  --wc-radius-sm: 12px;
+  --wc-radius-md: 16px;
+  --wc-radius-lg: 20px;
+  --wc-radius-xl: 24px;
+  --wc-radius-sheet: 28px;
+  --wc-radius-full: 999px;
+  --wc-size-layout-page-width: 390px;
+  --wc-size-layout-page-margin: 24px;
+  --wc-size-layout-content-width: 342px;
+  --wc-size-layout-header-height: 90px;
+  --wc-size-layout-weekstrip-height: 66px;
+  --wc-size-layout-tabbar-height: 64px;
+  --wc-size-layout-statusbar-height: 44px;
+  --wc-size-layout-safearea-bottom: 34px;
+  --wc-size-layout-dock-height: 56px;
+  --wc-size-task-row-height: 56px;
+  --wc-size-task-row-height-two-line: 68px;
+  --wc-size-task-add-row-height: 48px;
+  --wc-size-task-rail-width: 3px;
+  --wc-size-control-checkbox: 22px;
+  --wc-size-control-switch-width: 44px;
+  --wc-size-control-switch-height: 26px;
+  --wc-size-control-button-height: 48px;
+  --wc-size-control-button-height-sm: 36px;
+  --wc-size-control-input-height: 48px;
+  --wc-size-control-textarea-height: 96px;
+  --wc-size-control-segment-height: 36px;
+  --wc-size-control-color-dot: 32px;
+  --wc-size-control-touch-min: 44px;
+  --wc-size-control-icon: 24px;
+  --wc-size-control-icon-sm: 16px;
+  --wc-size-data-progress-height: 4px;
+  --wc-size-data-progress-height-lg: 6px;
+  --wc-size-data-dot: 8px;
+  --wc-size-data-badge: 28px;
+  --wc-size-feedback-toast-height: 48px;
+  --wc-size-feedback-chip-height: 24px;
+  --wc-size-feedback-daypill-height: 20px;
+  --wc-size-feedback-sheet-handle-width: 36px;
+  --wc-size-feedback-sheet-handle-height: 4px;
+  --wc-size-feedback-swipe-action-width: 72px;
+  --wc-size-calendar-day-cell: 34px;
+  --wc-border-hairline: 1px;
+  --wc-border-dashed: 1.5px;
+  --wc-border-focus: 2px;
+  --wc-border-rail: 3px;
+  --wc-opacity-disabled: 0.38;
+  --wc-opacity-done: 0.55;
+  --wc-opacity-scrim: 0.32;
+  --wc-opacity-drop: 0.08;
+  --wc-opacity-drop-strong: 0.12;
+
+  /* ---- 字体 ---- */
+  --wc-font-sans: "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --wc-font-num: "Inter", "HarmonyOS Sans SC", "Roboto", sans-serif;
+
+  /* ---- 字阶（复合） ---- */
+  --wc-text-display-l-family: "HarmonyOS Sans SC", var(--wc-font-sans);
+  --wc-text-display-l-size: 30px;
+  --wc-text-display-l-weight: 600;
+  --wc-text-display-l-line: 36px;
+  --wc-text-display-l-tracking: 0px;
+  --wc-text-display-number-family: "Inter", var(--wc-font-sans);
+  --wc-text-display-number-size: 56px;
+  --wc-text-display-number-weight: 600;
+  --wc-text-display-number-line: 56px;
+  --wc-text-display-number-tracking: 0px;
+  --wc-text-title-l-family: "HarmonyOS Sans SC", var(--wc-font-sans);
+  --wc-text-title-l-size: 26px;
+  --wc-text-title-l-weight: 600;
+  --wc-text-title-l-line: 32px;
+  --wc-text-title-l-tracking: 0px;
+  --wc-text-title-m-family: "HarmonyOS Sans SC", var(--wc-font-sans);
+  --wc-text-title-m-size: 20px;
+  --wc-text-title-m-weight: 600;
+  --wc-text-title-m-line: 26px;
+  --wc-text-title-m-tracking: 0px;
+  --wc-text-body-l-family: "HarmonyOS Sans SC", var(--wc-font-sans);
+  --wc-text-body-l-size: 16px;
+  --wc-text-body-l-weight: 400;
+  --wc-text-body-l-line: 24px;
+  --wc-text-body-l-tracking: 0px;
+  --wc-text-body-m-family: "HarmonyOS Sans SC", var(--wc-font-sans);
+  --wc-text-body-m-size: 14px;
+  --wc-text-body-m-weight: 400;
+  --wc-text-body-m-line: 20px;
+  --wc-text-body-m-tracking: 0px;
+  --wc-text-label-m-family: "HarmonyOS Sans SC", var(--wc-font-sans);
+  --wc-text-label-m-size: 13px;
+  --wc-text-label-m-weight: 500;
+  --wc-text-label-m-line: 18px;
+  --wc-text-label-m-tracking: 0px;
+  --wc-text-label-s-family: "HarmonyOS Sans SC", var(--wc-font-sans);
+  --wc-text-label-s-size: 11px;
+  --wc-text-label-s-weight: 500;
+  --wc-text-label-s-line: 15px;
+  --wc-text-label-s-tracking: 0.44px;
+  --wc-text-caption-family: "HarmonyOS Sans SC", var(--wc-font-sans);
+  --wc-text-caption-size: 11px;
+  --wc-text-caption-weight: 400;
+  --wc-text-caption-line: 15px;
+  --wc-text-caption-tracking: 0px;
+  --wc-text-num-m-family: "Inter", var(--wc-font-sans);
+  --wc-text-num-m-size: 15px;
+  --wc-text-num-m-weight: 600;
+  --wc-text-num-m-line: 18px;
+  --wc-text-num-m-tracking: 0px;
+  --wc-text-num-s-family: "Inter", var(--wc-font-sans);
+  --wc-text-num-s-size: 13px;
+  --wc-text-num-s-weight: 500;
+  --wc-text-num-s-line: 18px;
+  --wc-text-num-s-tracking: 0px;
+  --wc-text-button-family: "HarmonyOS Sans SC", var(--wc-font-sans);
+  --wc-text-button-size: 15px;
+  --wc-text-button-weight: 500;
+  --wc-text-button-line: 20px;
+  --wc-text-button-tracking: 0px;
+
+  /* ---- 动效 ---- */
+  --wc-duration-press: 80ms;
+  --wc-duration-fast: 120ms;
+  --wc-duration-base: 200ms;
+  --wc-duration-check-pop: 240ms;
+  --wc-duration-emphasized: 280ms;
+  --wc-duration-sheet: 320ms;
+  --wc-duration-settle: 200ms;
+  --wc-duration-count-up: 600ms;
+  --wc-duration-celebrate: 700ms;
+  --wc-duration-long-press: 480ms;
+  --wc-duration-undo-window: 3500ms;
+  --wc-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --wc-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --wc-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --wc-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- 阴影 ---- */
+  --wc-shadow-card: 0px 4px 16px 0px #2F2C280F;
+  --wc-shadow-overlay: 0px 8px 24px 0px #2F2C281A;
+  --wc-shadow-drag: 0px 10px 28px 0px #2F2C2824;
+}
+
+/* ---- 迁移桥：App 组件仍使用 --md-* 名称，取值来自本文件令牌 ---- */
+:root, page {
+  --md-color-primary: var(--wc-accent-primary);
+  --md-color-on-primary: var(--wc-accent-primary-ink);
+  --md-color-primary-container: var(--wc-accent-primary-soft);
+  --md-color-on-primary-container: var(--wc-accent-primary-soft-ink);
+  --md-color-tertiary: var(--wc-accent-success);
+  --md-color-tertiary-container: var(--wc-accent-success-soft);
+  --md-color-surface: var(--wc-bg-app);
+  --md-color-surface-container: var(--wc-bg-elevated);
+  --md-color-surface-container-low: var(--wc-bg-sunken);
+  --md-color-surface-container-high: var(--wc-bg-high);
+  --md-color-on-surface: var(--wc-text-primary);
+  --md-color-on-surface-variant: var(--wc-text-secondary);
+  --md-color-muted: var(--wc-text-decorative);
+  --md-color-outline-variant: var(--wc-border-hairline);
+  --md-color-error: var(--wc-accent-danger);
+  --md-color-error-container: var(--wc-accent-danger-soft);
+  --md-role-0: var(--wc-role-0);
+  --md-role-1: var(--wc-role-1);
+  --md-role-2: var(--wc-role-2);
+  --md-role-3: var(--wc-role-3);
+  --md-role-4: var(--wc-role-4);
+  --md-role-wash-0: var(--wc-role-0-wash);
+  --md-role-wash-1: var(--wc-role-1-wash);
+  --md-role-wash-2: var(--wc-role-2-wash);
+  --md-role-wash-3: var(--wc-role-3-wash);
+  --md-role-wash-4: var(--wc-role-4-wash);
+  --md-color-day-selected: var(--wc-color-olive-200);
+  --md-color-secondary: var(--wc-accent-success);
+  --md-color-secondary-container: var(--wc-color-olive-50);
+  --md-color-script: var(--wc-accent-brand-text);
+  --md-color-outline: var(--wc-border-dashed);
+  --md-color-drop-tint: var(--wc-overlay-drop-tint);
+  --md-color-drop-tint-strong: var(--wc-overlay-drop-tint-strong);
+  --md-color-drop-stroke: var(--wc-accent-primary);
+  --bg-canvas: var(--wc-bg-app);
+  --bg-surface: var(--wc-bg-elevated);
+  --bg-sage: var(--wc-color-olive-50);
+  --text-primary: var(--wc-text-primary);
+  --text-secondary: var(--wc-text-secondary);
+  --text-muted: var(--wc-text-meta);
+  --border-hairline: var(--wc-border-hairline);
+}
+
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 48px; background: var(--wc-bg-app); color: var(--wc-text-primary);
+         font-family: var(--wc-font-sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 { font-size: 30px; line-height: 36px; font-weight: 600; margin: 0 0 8px; }
+  .sub { color: var(--wc-text-meta); font-size: 13px; line-height: 18px; margin-bottom: 40px; }
+  h2 { font-size: 20px; line-height: 26px; font-weight: 600; margin: 48px 0 16px; }
+  .hint { font-size: 13px; line-height: 18px; color: var(--wc-text-meta); margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sw { background: var(--wc-bg-elevated); border: 1px solid var(--wc-border-hairline); border-radius: 16px; padding: 12px; }
+  .chip { height: 56px; border-radius: 10px; border: 1px solid rgba(44,42,38,.08); }
+  .sw-name { font-size: 11px; line-height: 15px; margin-top: 8px; color: var(--wc-text-primary); word-break: break-all; }
+  .sw-meta { font-size: 11px; line-height: 15px; color: var(--wc-text-meta); font-family: var(--wc-font-num); }
+  .types { border: 1px solid var(--wc-border-hairline); border-radius: 24px; background: var(--wc-bg-elevated); overflow: hidden; }
+  .type-row { display: flex; align-items: baseline; gap: 24px; padding: 16px 20px; border-bottom: 1px solid var(--wc-border-hairline); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-meta { width: 200px; flex: none; font-size: 11px; color: var(--wc-text-meta); }
+  .type-meta b { display: block; font-size: 13px; color: var(--wc-text-primary); font-weight: 500; }
+  .type-sample { flex: 1; }
+  .roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .role-card { border-radius: 24px; border: 1px solid var(--wc-border-hairline); padding: 20px; box-shadow: var(--wc-shadow-card); }
+  .role-head { display: flex; align-items: center; gap: 8px; font-size: 20px; }
+  .role-head b { font-size: 20px; font-weight: 600; }
+  .dot { width: 10px; height: 10px; border-radius: 999px; }
+  .badge { margin-left: auto; font-size: 11px; color: var(--wc-text-meta); }
+  .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.7); margin: 16px 0 12px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 999px; }
+  .role-goal { font-size: 14px; line-height: 20px; color: var(--wc-text-secondary); }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .box { background: var(--wc-bg-elevated); border: 1px solid var(--wc-border-hairline); border-radius: 24px; padding: 24px; }
+  .radius-demo { display: flex; gap: 12px; flex-wrap: wrap; }
+  .radius-demo > div { width: 96px; height: 96px; background: var(--wc-bg-subtle); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; font-size: 11px; color: var(--wc-text-meta); }
+  .shadow-demo { display: flex; gap: 32px; flex-wrap: wrap; }
+  .shadow-card { width: 200px; height: 120px; border-radius: 24px; background: var(--wc-bg-elevated); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--wc-text-meta); }
+  .ui-row { display: flex; align-items: center; gap: 12px; background: var(--wc-bg-elevated); border: 1px solid var(--wc-border-hairline); border-radius: 16px; padding: 0 16px; height: 56px; margin-bottom: 8px; }
+  .rail { width: 3px; align-self: stretch; border-radius: 999px; }
+  .cb { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--wc-border-strong); }
+  .cb.done { background: var(--wc-accent-primary); border-color: var(--wc-accent-primary); }
+  .ui-title { font-size: 16px; line-height: 24px; flex: 1; }
+  .pill { font-size: 11px; line-height: 20px; height: 20px; padding: 0 8px; border-radius: 999px; background: var(--wc-bg-high); color: var(--wc-text-meta); }
+  .btn { height: 48px; border-radius: 999px; background: var(--wc-accent-primary); color: var(--wc-accent-primary-ink); border: 0; font-size: 15px; font-weight: 500; padding: 0 32px; font-family: inherit; }
+  .btn-text { height: 48px; background: none; border: 0; color: var(--wc-accent-brand-text); font-size: 15px; font-weight: 500; font-family: inherit; }
+  .toast { display: flex; align-items: center; justify-content: space-between; height: 48px; border-radius: 16px; background: var(--wc-inverse-surface); color: var(--wc-inverse-on-surface); padding: 0 16px; font-size: 14px; box-shadow: var(--wc-shadow-overlay); max-width: 342px; }
+  .toast b { color: var(--wc-accent-primary); font-weight: 500; }
+  .mono { font-family: var(--wc-font-num); font-variant-numeric: tabular-nums; }
+  footer { margin-top: 64px; font-size: 11px; color: var(--wc-text-decorative); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>周罗盘 · 设计令牌 v0.3.0</h1>
+  <div class="sub">185 tokens · generated 2026-12-23 · 从 tokens.source.json 生成</div>
+
+  <h2>角色卡（洗底 + 细描边 + 单层阴影）</h2>
+  <p class="hint">角色色只出现在色点、色轨、进度条和洗底上，永远不写正文。</p>
+  <div class="roles">
+      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+        <div class="role-head"><span class="dot" style="background:#E8A87C"></span><b>杏</b><span class="badge">抽枝 3/4 天</span></div>
+        <div class="bar"><i style="width:75%;background:#E8A87C"></i></div>
+        <div class="role-goal">每周至少 3 天的锻炼时间</div>
+      </div>
+      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+        <div class="role-head"><span class="dot" style="background:#D4B56A"></span><b>沙</b><span class="badge">抽枝 3/4 天</span></div>
+        <div class="bar"><i style="width:75%;background:#D4B56A"></i></div>
+        <div class="role-goal">每周至少 3 天的锻炼时间</div>
+      </div>
+      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+        <div class="role-head"><span class="dot" style="background:#7A9E8E"></span><b>青</b><span class="badge">抽枝 3/4 天</span></div>
+        <div class="bar"><i style="width:75%;background:#7A9E8E"></i></div>
+        <div class="role-goal">每周至少 3 天的锻炼时间</div>
+      </div>
+      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+        <div class="role-head"><span class="dot" style="background:#6B8FA3"></span><b>蓝</b><span class="badge">抽枝 3/4 天</span></div>
+        <div class="bar"><i style="width:75%;background:#6B8FA3"></i></div>
+        <div class="role-goal">每周至少 3 天的锻炼时间</div>
+      </div>
+      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+        <div class="role-head"><span class="dot" style="background:#C5B4E3"></span><b>紫</b><span class="badge">抽枝 3/4 天</span></div>
+        <div class="bar"><i style="width:75%;background:#C5B4E3"></i></div>
+        <div class="role-goal">每周至少 3 天的锻炼时间</div>
+      </div>
+  </div>
+
+  <h2>语义色</h2>
+  <div class="grid">
+      <div class="sw">
+        <div class="chip" style="background:#FCF9F4"></div>
+        <div class="sw-name">bg.app</div>
+        <div class="sw-meta">#FCF9F4</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#FFFFFF"></div>
+        <div class="sw-name">bg.elevated</div>
+        <div class="sw-meta">#FFFFFF</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#F6F4EE"></div>
+        <div class="sw-name">bg.sunken</div>
+        <div class="sw-meta">#F6F4EE</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#E4E0D6"></div>
+        <div class="sw-name">bg.subtle</div>
+        <div class="sw-meta">#E4E0D6</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#F6F4EE"></div>
+        <div class="sw-name">bg.high</div>
+        <div class="sw-meta">#F6F4EE</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#2F2C28"></div>
+        <div class="sw-name">text.primary</div>
+        <div class="sw-meta">#2F2C28</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#5C584F"></div>
+        <div class="sw-name">text.secondary</div>
+        <div class="sw-meta">#5C584F</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#5F5A52"></div>
+        <div class="sw-name">text.meta</div>
+        <div class="sw-meta">#5F5A52</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#5F5A52"></div>
+        <div class="sw-name">text.decorative</div>
+        <div class="sw-meta">#5F5A52</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#FCF9F4"></div>
+        <div class="sw-name">text.inverse</div>
+        <div class="sw-meta">#FCF9F4</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#E4E0D6"></div>
+        <div class="sw-name">border.hairline</div>
+        <div class="sw-meta">#E4E0D6</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#D9DED2"></div>
+        <div class="sw-name">border.dashed</div>
+        <div class="sw-meta">#D9DED2</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#D9DED2"></div>
+        <div class="sw-name">border.strong</div>
+        <div class="sw-meta">#D9DED2</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#A7C08F"></div>
+        <div class="sw-name">accent.primary</div>
+        <div class="sw-meta">#A7C08F</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#333333"></div>
+        <div class="sw-name">accent.primary-ink</div>
+        <div class="sw-meta">#333333</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#D3DFBA"></div>
+        <div class="sw-name">accent.primary-soft</div>
+        <div class="sw-meta">#D3DFBA</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#506747"></div>
+        <div class="sw-name">accent.primary-soft-ink</div>
+        <div class="sw-meta">#506747</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#506747"></div>
+        <div class="sw-name">accent.brand-text</div>
+        <div class="sw-meta">#506747</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#667E5C"></div>
+        <div class="sw-name">accent.success</div>
+        <div class="sw-meta">#667E5C</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#C7D5BE"></div>
+        <div class="sw-name">accent.success-soft</div>
+        <div class="sw-meta">#C7D5BE</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#3E4B40"></div>
+        <div class="sw-name">accent.success-text</div>
+        <div class="sw-meta">#3E4B40</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#8F6A58"></div>
+        <div class="sw-name">accent.danger</div>
+        <div class="sw-meta">#8F6A58</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#F3E8E1"></div>
+        <div class="sw-name">accent.danger-soft</div>
+        <div class="sw-meta">#F3E8E1</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#5A4034"></div>
+        <div class="sw-name">accent.danger-text</div>
+        <div class="sw-meta">#5A4034</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#2F2C28"></div>
+        <div class="sw-name">inverse.surface</div>
+        <div class="sw-meta">#2F2C28</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#FCF9F4"></div>
+        <div class="sw-name">inverse.on-surface</div>
+        <div class="sw-meta">#FCF9F4</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#2F2C2852"></div>
+        <div class="sw-name">overlay.scrim</div>
+        <div class="sw-meta">#2F2C2852</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#A7C08F2E"></div>
+        <div class="sw-name">overlay.drop-tint</div>
+        <div class="sw-meta">#A7C08F2E</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#A7C08F52"></div>
+        <div class="sw-name">overlay.drop-tint-strong</div>
+        <div class="sw-meta">#A7C08F52</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#506747"></div>
+        <div class="sw-name">focus.ring</div>
+        <div class="sw-meta">#506747</div>
+      </div>
+  </div>
+
+  <h2>原始色板</h2>
+  <div class="grid">
+      <div class="sw">
+        <div class="chip" style="background:#FFFFFF"></div>
+        <div class="sw-name">cream.0</div>
+        <div class="sw-meta">#FFFFFF</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#F6F4EE"></div>
+        <div class="sw-name">cream.25</div>
+        <div class="sw-meta">#F6F4EE</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#FCF9F4"></div>
+        <div class="sw-name">cream.50</div>
+        <div class="sw-meta">#FCF9F4</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#F6F4EE"></div>
+        <div class="sw-name">cream.100</div>
+        <div class="sw-meta">#F6F4EE</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#E4E0D6"></div>
+        <div class="sw-name">cream.150</div>
+        <div class="sw-meta">#E4E0D6</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#E4E0D6"></div>
+        <div class="sw-name">cream.200</div>
+        <div class="sw-meta">#E4E0D6</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#D9DED2"></div>
+        <div class="sw-name">cream.250</div>
+        <div class="sw-meta">#D9DED2</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#D9DED2"></div>
+        <div class="sw-name">ink.400</div>
+        <div class="sw-meta">#D9DED2</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#5F5A52"></div>
+        <div class="sw-name">ink.500</div>
+        <div class="sw-meta">#5F5A52</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#5F5A52"></div>
+        <div class="sw-name">ink.550</div>
+        <div class="sw-meta">#5F5A52</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#5C584F"></div>
+        <div class="sw-name">ink.600</div>
+        <div class="sw-meta">#5C584F</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#333333"></div>
+        <div class="sw-name">ink.800</div>
+        <div class="sw-meta">#333333</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#2F2C28"></div>
+        <div class="sw-name">ink.900</div>
+        <div class="sw-meta">#2F2C28</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#DCE6D4"></div>
+        <div class="sw-name">olive.50</div>
+        <div class="sw-meta">#DCE6D4</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#D3DFBA"></div>
+        <div class="sw-name">olive.100</div>
+        <div class="sw-meta">#D3DFBA</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#CADCAB"></div>
+        <div class="sw-name">olive.200</div>
+        <div class="sw-meta">#CADCAB</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#A7C08F"></div>
+        <div class="sw-name">olive.500</div>
+        <div class="sw-meta">#A7C08F</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#7E9A6A"></div>
+        <div class="sw-name">olive.600</div>
+        <div class="sw-meta">#7E9A6A</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#506747"></div>
+        <div class="sw-name">olive.700</div>
+        <div class="sw-meta">#506747</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#F6F4EE"></div>
+        <div class="sw-name">moss.50</div>
+        <div class="sw-meta">#F6F4EE</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#C7D5BE"></div>
+        <div class="sw-name">moss.100</div>
+        <div class="sw-meta">#C7D5BE</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#667E5C"></div>
+        <div class="sw-name">moss.500</div>
+        <div class="sw-meta">#667E5C</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#3E4B40"></div>
+        <div class="sw-name">moss.700</div>
+        <div class="sw-meta">#3E4B40</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#F3E8E1"></div>
+        <div class="sw-name">clay.100</div>
+        <div class="sw-meta">#F3E8E1</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#8F6A58"></div>
+        <div class="sw-name">clay.500</div>
+        <div class="sw-meta">#8F6A58</div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#5A4034"></div>
+        <div class="sw-name">clay.900</div>
+        <div class="sw-meta">#5A4034</div>
+      </div>
+  </div>
+
+  <h2>字阶</h2>
+  <div class="types">
+      <div class="type-row">
+        <div class="type-meta"><b>type/display-l</b><span>30px / 36px · 600</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:30px;font-weight:600;line-height:36px;letter-spacing:0px">按角色浇灌这一周</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/display-number</b><span>56px / 56px · 600</span></div>
+        <div class="type-sample" style="font-family:'Inter',var(--wc-font-sans);font-size:56px;font-weight:600;line-height:56px;letter-spacing:0px">08:30 · 13:24 · 3/4 天</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/title-l</b><span>26px / 32px · 600</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:26px;font-weight:600;line-height:32px;letter-spacing:0px">按角色浇灌这一周</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/title-m</b><span>20px / 26px · 600</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:20px;font-weight:600;line-height:26px;letter-spacing:0px">按角色浇灌这一周</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/body-l</b><span>16px / 24px · 400</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:16px;font-weight:400;line-height:24px;letter-spacing:0px">按角色浇灌这一周</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/body-m</b><span>14px / 20px · 400</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:14px;font-weight:400;line-height:20px;letter-spacing:0px">按角色浇灌这一周</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/label-m</b><span>13px / 18px · 500</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:13px;font-weight:500;line-height:18px;letter-spacing:0px">按角色浇灌这一周</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/label-s</b><span>11px / 15px · 500</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:11px;font-weight:500;line-height:15px;letter-spacing:0.44px">按角色浇灌这一周</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/caption</b><span>11px / 15px · 400</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:11px;font-weight:400;line-height:15px;letter-spacing:0px">按角色浇灌这一周</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/num-m</b><span>15px / 18px · 600</span></div>
+        <div class="type-sample" style="font-family:'Inter',var(--wc-font-sans);font-size:15px;font-weight:600;line-height:18px;letter-spacing:0px">08:30 · 13:24 · 3/4 天</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/num-s</b><span>13px / 18px · 500</span></div>
+        <div class="type-sample" style="font-family:'Inter',var(--wc-font-sans);font-size:13px;font-weight:500;line-height:18px;letter-spacing:0px">08:30 · 13:24 · 3/4 天</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>type/button</b><span>15px / 20px · 500</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:15px;font-weight:500;line-height:20px;letter-spacing:0px">按角色浇灌这一周</div>
+      </div>
+  </div>
+
+  <h2>圆角</h2>
+  <div class="box"><div class="radius-demo">
+    <div style="border-radius:7px">xs 7px</div><div style="border-radius:12px">sm 12px</div><div style="border-radius:16px">md 16px</div><div style="border-radius:20px">lg 20px</div><div style="border-radius:24px">xl 24px</div><div style="border-radius:28px">sheet 28px</div><div style="border-radius:999px">full 999px</div>
+  </div></div>
+
+  <h2>阴影（仅三级）</h2>
+  <div class="row">
+    <div class="shadow-card" style="box-shadow:0px 4px 16px 0px #2F2C280F">shadow</div><div class="shadow-card" style="box-shadow:0px 8px 24px 0px #2F2C281A">shadow</div><div class="shadow-card" style="box-shadow:0px 10px 28px 0px #2F2C2824">shadow</div>
+  </div>
+
+  <h2>控件组合</h2>
+  <div class="box" style="max-width:560px">
+    <div class="ui-row"><span class="rail" style="background:#E8A87C"></span><span class="cb"></span><span class="ui-title">晨跑 5km</span><span class="pill">周三</span></div>
+    <div class="ui-row" style="opacity:0.55"><span class="rail" style="background:#7A9E8E"></span><span class="cb done"></span><span class="ui-title" style="text-decoration:line-through">写周报</span><span class="pill">周五</span></div>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:24px">
+      <button class="btn">开始这一周</button>
+      <button class="btn-text">跳过</button>
+    </div>
+    <div style="margin-top:24px"><div class="toast"><span>已安排 · 周三</span><b>撤销</b></div></div>
+    <div style="margin-top:16px" class="mono">08:30 · 13:24 · 20:30</div>
+  </div>
+
+  <footer>Weekly Compass design tokens · 修改 tokens.source.json 后运行 node build.mjs</footer>
+</div>
+</body>
+</html>

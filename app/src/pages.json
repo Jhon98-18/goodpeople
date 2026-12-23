@@ -1,0 +1,59 @@
+{
+  "darkmode": false,
+  "themeLocation": "theme.json",
+  "pages": [
+    {
+      "path": "pages/week/index",
+      "style": {
+        "navigationBarTitleText": "本周",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/today/index",
+      "style": {
+        "navigationBarTitleText": "今日",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/roles/index",
+      "style": {
+        "navigationBarTitleText": "角色"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "周罗盘",
+    "navigationBarBackgroundColor": "#FCF9F4",
+    "backgroundColor": "#FCF9F4",
+    "backgroundColorContent": "#FCF9F4"
+  },
+  "tabBar": {
+    "color": "#5F5A52",
+    "selectedColor": "#7E9A6A",
+    "backgroundColor": "#FCF9F4",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/week/index",
+        "text": "本周",
+        "iconPath": "static/tab/week.png",
+        "selectedIconPath": "static/tab/week-active.png"
+      },
+      {
+        "pagePath": "pages/today/index",
+        "text": "今日",
+        "iconPath": "static/tab/today.png",
+        "selectedIconPath": "static/tab/today-active.png"
+      },
+      {
+        "pagePath": "pages/roles/index",
+        "text": "角色",
+        "iconPath": "static/tab/roles.png",
+        "selectedIconPath": "static/tab/roles-active.png"
+      }
+    ]
+  }
+}

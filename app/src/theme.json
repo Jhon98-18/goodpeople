@@ -1,0 +1,32 @@
+{
+  "light": {
+    "navBg": "#FCF9F4",
+    "navTxt": "black",
+    "bg": "#FCF9F4",
+    "tabColor": "#5F5A52",
+    "tabSelected": "#7E9A6A",
+    "tabBg": "#FCF9F4",
+    "tabBorder": "white",
+    "tabIconWeek": "static/tab/week.png",
+    "tabIconWeekSelected": "static/tab/week-active.png",
+    "tabIconToday": "static/tab/today.png",
+    "tabIconTodaySelected": "static/tab/today-active.png",
+    "tabIconRoles": "static/tab/roles.png",
+    "tabIconRolesSelected": "static/tab/roles-active.png"
+  },
+  "dark": {
+    "navBg": "#FCF9F4",
+    "navTxt": "black",
+    "bg": "#FCF9F4",
+    "tabColor": "#5F5A52",
+    "tabSelected": "#7E9A6A",
+    "tabBg": "#FCF9F4",
+    "tabBorder": "white",
+    "tabIconWeek": "static/tab/week.png",
+    "tabIconWeekSelected": "static/tab/week-active.png",
+    "tabIconToday": "static/tab/today.png",
+    "tabIconTodaySelected": "static/tab/today-active.png",
+    "tabIconRoles": "static/tab/roles.png",
+    "tabIconRolesSelected": "static/tab/roles-active.png"
+  }
+}

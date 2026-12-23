@@ -1,0 +1,131 @@
+[
+  {
+    "id": "elephant-sleep",
+    "animal": "elephant",
+    "mood": "sleep",
+    "file": "/static/illustrations/animals/elephant-sleep.png",
+    "sourceFolder": "_1",
+    "bytes": 25932
+  },
+  {
+    "id": "squirrel-sleep",
+    "animal": "squirrel",
+    "mood": "sleep",
+    "file": "/static/illustrations/animals/squirrel-sleep.png",
+    "sourceFolder": "_2",
+    "bytes": 23986
+  },
+  {
+    "id": "rabbit-done",
+    "animal": "rabbit",
+    "mood": "done",
+    "file": "/static/illustrations/animals/rabbit-done.png",
+    "sourceFolder": "_3",
+    "bytes": 30911
+  },
+  {
+    "id": "elephant-done",
+    "animal": "elephant",
+    "mood": "done",
+    "file": "/static/illustrations/animals/elephant-done.png",
+    "sourceFolder": "_4",
+    "bytes": 27076
+  },
+  {
+    "id": "squirrel-done",
+    "animal": "squirrel",
+    "mood": "done",
+    "file": "/static/illustrations/animals/squirrel-done.png",
+    "sourceFolder": "_5",
+    "bytes": 27275
+  },
+  {
+    "id": "cat-done",
+    "animal": "cat",
+    "mood": "done",
+    "file": "/static/illustrations/animals/cat-done.png",
+    "sourceFolder": "_6",
+    "bytes": 28521
+  },
+  {
+    "id": "beaver-done",
+    "animal": "beaver",
+    "mood": "done",
+    "file": "/static/illustrations/animals/beaver-done.png",
+    "sourceFolder": "_7",
+    "bytes": 27298
+  },
+  {
+    "id": "rabbit-sleep",
+    "animal": "rabbit",
+    "mood": "sleep",
+    "file": "/static/illustrations/animals/rabbit-sleep.png",
+    "sourceFolder": "_8",
+    "bytes": 24146
+  },
+  {
+    "id": "cat-sleep",
+    "animal": "cat",
+    "mood": "sleep",
+    "file": "/static/illustrations/animals/cat-sleep.png",
+    "sourceFolder": "_15-copy-temp",
+    "bytes": 27789,
+    "note": "PLACEHOLDER: local _10 was rabbit-sleep-cloud; cat-sleep needs Stitch re-export verify"
+  },
+  {
+    "id": "elephant-role",
+    "animal": "elephant",
+    "mood": "role",
+    "file": "/static/illustrations/animals/elephant-role.png",
+    "sourceFolder": "_11",
+    "bytes": 25863
+  },
+  {
+    "id": "rabbit-role",
+    "animal": "rabbit",
+    "mood": "role",
+    "file": "/static/illustrations/animals/rabbit-role.png",
+    "sourceFolder": "_12",
+    "bytes": 31304
+  },
+  {
+    "id": "squirrel-role",
+    "animal": "squirrel",
+    "mood": "role",
+    "file": "/static/illustrations/animals/squirrel-role.png",
+    "sourceFolder": "_13",
+    "bytes": 24859
+  },
+  {
+    "id": "beaver-role",
+    "animal": "beaver",
+    "mood": "role",
+    "file": "/static/illustrations/animals/beaver-role.png",
+    "sourceFolder": "_14",
+    "bytes": 28412
+  },
+  {
+    "id": "cat-role",
+    "animal": "cat",
+    "mood": "role",
+    "file": "/static/illustrations/animals/cat-role.png",
+    "sourceFolder": "_15",
+    "bytes": 27529
+  },
+  {
+    "id": "beaver-sleep",
+    "animal": "beaver",
+    "mood": "sleep",
+    "file": "/static/illustrations/animals/beaver-sleep.png",
+    "sourceFolder": "_16",
+    "bytes": 23327
+  },
+  {
+    "id": "rabbit-sleep-cloud",
+    "animal": "rabbit",
+    "mood": "sleep",
+    "file": "/static/illustrations/animals/rabbit-sleep-cloud.png",
+    "sourceFolder": "_10",
+    "bytes": 27789
+  }
+]
