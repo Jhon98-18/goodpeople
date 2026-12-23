@@ -29,3 +29,5 @@ npm run type-check   # vue-tsc 类型检查（无测试框架，以此验证）
 npm run build:app-android # 编译 App 资源
 npm run pack:android -- -AppKey "..."  # 离线打包 APK（需 Android SDK + Java 17 + DCloud AppKey）
 ```
+
+
