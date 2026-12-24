@@ -5,6 +5,7 @@
     {
       "path": "pages/week/index",
       "style": {
+        "navigationStyle": "custom",
         "navigationBarTitleText": "本周",
         "disableScroll": true
       }
@@ -12,6 +13,7 @@
     {
       "path": "pages/today/index",
       "style": {
+        "navigationStyle": "custom",
         "navigationBarTitleText": "今日",
         "disableScroll": true
       }
@@ -19,6 +21,7 @@
     {
       "path": "pages/roles/index",
       "style": {
+        "navigationStyle": "custom",
         "navigationBarTitleText": "角色"
       }
     }
@@ -28,11 +31,13 @@
     "navigationBarTitleText": "周罗盘",
     "navigationBarBackgroundColor": "#FCF9F4",
     "backgroundColor": "#FCF9F4",
-    "backgroundColorContent": "#FCF9F4"
+    "backgroundColorContent": "#FCF9F4",
+    "rpxCalcMaxDeviceWidth": 480,
+    "rpxCalcBaseDeviceWidth": 390
   },
   "tabBar": {
     "color": "#5F5A52",
-    "selectedColor": "#7E9A6A",
+    "selectedColor": "#506747",
     "backgroundColor": "#FCF9F4",
     "borderStyle": "white",
     "list": [

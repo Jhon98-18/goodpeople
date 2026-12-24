@@ -29,7 +29,7 @@ const emit = defineEmits<{
   (e: 'save', title: string): void
   (e: 'cancelEdit'): void
   (e: 'update:editTitle', value: string): void
-  (e: 'schedule', index: number): void
+  (e: 'scheduleTap'): void
   (e: 'cycleSpan'): void
 }>()
 
@@ -97,11 +97,8 @@ function onConfirm(e: any) {
   emit('save', value)
 }
 
-function onScheduleChange(e: { detail: { value: number | string } }) {
-  const index = Number(e.detail.value) - 1
-  if (Number.isInteger(index) && index >= 0 && index < (props.scheduleOptions?.length ?? 0)) {
-    emit('schedule', index)
-  }
+function onScheduleTap() {
+  emit('scheduleTap')
 }
 </script>
 
@@ -130,10 +127,14 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
           :class="{ 'task-card__tag--on': highlightTag === tag }"
         >{{ tag }}</text>
         <text v-if="spanLabel" class="task-card__tag" @tap.stop="emit('cycleSpan')">{{ spanLabel }}</text>
-        <view v-if="scheduleLabel && scheduleOptions?.length" @touchstart.stop @mousedown.stop>
-          <picker mode="selector" :value="0" :range="[`请选择${scheduleLabel.slice(2)}`, ...scheduleOptions]" @change="onScheduleChange">
-            <button class="task-card__schedule">{{ scheduleLabel }}</button>
-          </picker>
+        <view
+          v-if="scheduleLabel && scheduleOptions?.length"
+          class="task-card__schedule"
+          @touchstart.stop
+          @mousedown.stop
+          @tap.stop="onScheduleTap"
+        >
+          <text>{{ scheduleLabel }}</text>
         </view>
       </view>
     </view>
@@ -175,10 +176,9 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8rpx 12rpx;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8rpx;
 }
 
 .task-card__main--edit {
@@ -186,14 +186,14 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
 }
 
 .task-card__title {
-  flex: 1;
+  width: 100%;
   min-width: 0;
   font-family: var(--md-font-sans);
   font-size: var(--md-type-body-large);
   font-weight: 400;
   color: var(--md-color-on-surface);
   line-height: 1.35;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .task-card__input {
@@ -214,7 +214,7 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
 
 .task-card__role,
 .task-card__tag {
-  font-size: 20rpx;
+  font-size: var(--md-type-label-small);
   color: var(--text-secondary);
   line-height: 1.4;
 }
@@ -232,28 +232,21 @@ function onScheduleChange(e: { detail: { value: number | string } }) {
 
 .task-card__schedule {
   margin: 0;
-  padding: 0 14rpx;
-  min-height: 40rpx;
-  height: 40rpx;
-  border: 0;
+  padding: 0 18rpx;
+  min-height: var(--md-touch-min-sm);
   border-radius: 999rpx;
   color: var(--md-color-on-primary-container);
   background: var(--md-color-primary-container);
-  font: inherit;
   font-size: var(--md-type-body-small);
   line-height: 1.2;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-}
-
-.task-card__schedule::after {
-  border: 0;
 }
 
 .task-card__check {
   flex-shrink: 0;
-  width: 56rpx;
-  height: 56rpx;
+  width: var(--md-touch-min);
+  height: var(--md-touch-min);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,6 +1,6 @@
 # 周罗盘设计令牌 · v0.3.0
 
-> 由 `tokens.source.json` 生成于 2026-12-23，勿手改本文件。
+> 由 `tokens.source.json` 生成于 2026-12-24，勿手改本文件。
 
 共 185 个令牌：颜色 76 · 度量 68 · 字阶 12 · 动效 15 · 阴影 3。
 
@@ -25,7 +25,7 @@
 | `color.olive.100` | `#D3DFBA` | 主色浅底、选中 chip、角色洗底 |
 | `color.olive.200` | `#CADCAB` | 选中日 |
 | `color.olive.500` | `#A7C08F` | 品牌橄榄绿：主按钮、完成勾选 |
-| `color.olive.600` | `#7E9A6A` | Tab 选中 |
+| `color.olive.600` | `#506747` | Tab 选中，对比度 ≥ 4.5:1 |
 | `color.olive.700` | `#506747` | 橄榄绿文字、眉标、焦点环 |
 | `color.moss.50` | `#F6F4EE` | 苔绿最浅 |
 | `color.moss.100` | `#C7D5BE` | 正向底 |
@@ -74,11 +74,11 @@
 
 | 槽位 | 名 | 主色 | 洗底 | 可读文字色 |
 |---|---|---|---|---|
-| role-0 | 杏 | `#E8A87C` | `#D3DFBA → #D3DFBA` (165deg) | `#8A5A38` |
-| role-1 | 沙 | `#D4B56A` | `#D3DFBA → #D3DFBA` (165deg) | `#7A6730` |
-| role-2 | 青 | `#7A9E8E` | `#D3DFBA → #D3DFBA` (165deg) | `#3E6247` |
-| role-3 | 蓝 | `#6B8FA3` | `#D3DFBA → #D3DFBA` (165deg) | `#3B5D68` |
-| role-4 | 紫 | `#C5B4E3` | `#D3DFBA → #D3DFBA` (165deg) | `#5B4C86` |
+| role-0 | 杏 | `#E8A87C` | `#F6E4D8 → #F3D8C8` (165deg) | `#8A5A38` |
+| role-1 | 沙 | `#D4B56A` | `#F4EBD4 → #EBDFC0` (165deg) | `#7A6730` |
+| role-2 | 青 | `#7A9E8E` | `#DCE8E2 → #D0DFD7` (165deg) | `#3E6247` |
+| role-3 | 蓝 | `#6B8FA3` | `#D9E4EB → #CDDBE4` (165deg) | `#3B5D68` |
+| role-4 | 紫 | `#C5B4E3` | `#EBE4F5 → #E0D6F0` (165deg) | `#5B4C86` |
 
 ## 4 间距（Space）
 
@@ -184,8 +184,8 @@
 | `Type/type/body-l` | HarmonyOS Sans SC | 16px / 24px | 400 | 0px | 任务标题、正文 |
 | `Type/type/body-m` | HarmonyOS Sans SC | 14px / 20px | 400 | 0px | 长期目标、说明 |
 | `Type/type/label-m` | HarmonyOS Sans SC | 13px / 18px | 500 | 0px | 区块标签、菜单项、日期 |
-| `Type/type/label-s` | HarmonyOS Sans SC | 11px / 15px | 500 | 0.44px | 眉标（+0.04em） |
-| `Type/type/caption` | HarmonyOS Sans SC | 11px / 15px | 400 | 0px | 辅助说明、计数 |
+| `Type/type/label-s` | HarmonyOS Sans SC | 12px / 16px | 500 | 0.24px | 小标签，不低于 12px |
+| `Type/type/caption` | HarmonyOS Sans SC | 12px / 16px | 400 | 0px | 辅助说明、计数 |
 | `Type/type/num-m` | Inter | 15px / 18px | 600 | 0px | 日期数字、计数、徽标 |
 | `Type/type/num-s` | Inter | 13px / 18px | 500 | 0px | 时间列、进度数字 |
 | `Type/type/button` | HarmonyOS Sans SC | 15px / 20px | 500 | 0px | 按钮文字 |

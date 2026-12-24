@@ -15,7 +15,9 @@ const emit = defineEmits<{
     <view class="sheet__panel">
       <view class="sheet__handle" />
       <text class="sheet__title wc-sheet-title">{{ title }}</text>
-      <slot />
+      <scroll-view scroll-y class="sheet__body" :show-scrollbar="false">
+        <slot />
+      </scroll-view>
     </view>
   </view>
 </template>
@@ -38,6 +40,9 @@ const emit = defineEmits<{
   left: 0;
   right: 0;
   bottom: 0;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
   padding: 16rpx var(--md-page-inset) calc(32rpx + env(safe-area-inset-bottom));
   border-radius: 36rpx 36rpx 0 0;
   background: var(--bg-canvas);
@@ -52,4 +57,16 @@ const emit = defineEmits<{
   background: var(--border-hairline);
 }
 
+.sheet__body {
+  max-height: 64vh;
+}
+
+@media (min-width: 600px) {
+  .sheet__panel {
+    left: 50%;
+    right: auto;
+    width: min(480px, 100%);
+    transform: translateX(-50%);
+  }
+}
 </style>

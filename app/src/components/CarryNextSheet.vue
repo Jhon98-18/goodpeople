@@ -65,7 +65,7 @@ function toggle(id: string) {
 .carry__empty,
 .carry__meta {
   display: block;
-  font-size: 22rpx;
+  font-size: var(--md-type-label-small);
   color: var(--text-secondary);
   line-height: 1.45;
 }

@@ -135,12 +135,12 @@ const label = computed(() => GROWTH_LABEL[props.stage])
 }
 
 .growth-stage__label {
-  font-size: 20rpx;
+  font-size: 24rpx;
   font-weight: 500;
   color: var(--md-color-muted);
 }
 
 .growth-stage--sm .growth-stage__label {
-  font-size: 18rpx;
+  font-size: 24rpx;
 }
 </style>

@@ -16,7 +16,7 @@ const DATA = {
   "meta": {
     "name": "周罗盘 Weekly Compass",
     "version": "0.3.0",
-    "generated": "2026-12-23"
+    "generated": "2026-12-24"
   },
   "primitives": [
     {
@@ -106,8 +106,8 @@ const DATA = {
     },
     {
       "name": "olive/600",
-      "hex": "#7E9A6A",
-      "desc": "Tab 选中"
+      "hex": "#506747",
+      "desc": "Tab 选中，对比度 ≥ 4.5:1"
     },
     {
       "name": "olive/700",
@@ -340,12 +340,12 @@ const DATA = {
     },
     {
       "name": "0/wash-start",
-      "hex": "#D3DFBA",
+      "hex": "#F6E4D8",
       "desc": ""
     },
     {
       "name": "0/wash-end",
-      "hex": "#D3DFBA",
+      "hex": "#F3D8C8",
       "desc": ""
     },
     {
@@ -360,12 +360,12 @@ const DATA = {
     },
     {
       "name": "1/wash-start",
-      "hex": "#D3DFBA",
+      "hex": "#F4EBD4",
       "desc": ""
     },
     {
       "name": "1/wash-end",
-      "hex": "#D3DFBA",
+      "hex": "#EBDFC0",
       "desc": ""
     },
     {
@@ -380,12 +380,12 @@ const DATA = {
     },
     {
       "name": "2/wash-start",
-      "hex": "#D3DFBA",
+      "hex": "#DCE8E2",
       "desc": ""
     },
     {
       "name": "2/wash-end",
-      "hex": "#D3DFBA",
+      "hex": "#D0DFD7",
       "desc": ""
     },
     {
@@ -400,12 +400,12 @@ const DATA = {
     },
     {
       "name": "3/wash-start",
-      "hex": "#D3DFBA",
+      "hex": "#D9E4EB",
       "desc": ""
     },
     {
       "name": "3/wash-end",
-      "hex": "#D3DFBA",
+      "hex": "#CDDBE4",
       "desc": ""
     },
     {
@@ -420,12 +420,12 @@ const DATA = {
     },
     {
       "name": "4/wash-start",
-      "hex": "#D3DFBA",
+      "hex": "#EBE4F5",
       "desc": ""
     },
     {
       "name": "4/wash-end",
-      "hex": "#D3DFBA",
+      "hex": "#E0D6F0",
       "desc": ""
     },
     {
@@ -439,40 +439,40 @@ const DATA = {
       "index": 0,
       "name": "杏",
       "fill": "#E8A87C",
-      "from": "#D3DFBA",
-      "to": "#D3DFBA",
+      "from": "#F6E4D8",
+      "to": "#F3D8C8",
       "angle": 165
     },
     {
       "index": 1,
       "name": "沙",
       "fill": "#D4B56A",
-      "from": "#D3DFBA",
-      "to": "#D3DFBA",
+      "from": "#F4EBD4",
+      "to": "#EBDFC0",
       "angle": 165
     },
     {
       "index": 2,
       "name": "青",
       "fill": "#7A9E8E",
-      "from": "#D3DFBA",
-      "to": "#D3DFBA",
+      "from": "#DCE8E2",
+      "to": "#D0DFD7",
       "angle": 165
     },
     {
       "index": 3,
       "name": "蓝",
       "fill": "#6B8FA3",
-      "from": "#D3DFBA",
-      "to": "#D3DFBA",
+      "from": "#D9E4EB",
+      "to": "#CDDBE4",
       "angle": 165
     },
     {
       "index": 4,
       "name": "紫",
       "fill": "#C5B4E3",
-      "from": "#D3DFBA",
-      "to": "#D3DFBA",
+      "from": "#EBE4F5",
+      "to": "#E0D6F0",
       "angle": 165
     }
   ],
@@ -943,17 +943,17 @@ const DATA = {
       "name": "label-s",
       "fontFamily": "HarmonyOS Sans SC",
       "fontWeight": 500,
-      "fontSize": 11,
-      "lineHeight": 15,
-      "letterSpacing": 0.44,
-      "desc": "眉标（+0.04em）"
+      "fontSize": 12,
+      "lineHeight": 16,
+      "letterSpacing": 0.24,
+      "desc": "小标签，不低于 12px"
     },
     {
       "name": "caption",
       "fontFamily": "HarmonyOS Sans SC",
       "fontWeight": 400,
-      "fontSize": 11,
-      "lineHeight": 15,
+      "fontSize": 12,
+      "lineHeight": 16,
       "letterSpacing": 0,
       "desc": "辅助说明、计数"
     },

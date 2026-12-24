@@ -122,12 +122,12 @@ Figma / 令牌名 `Type/*`：
 | `body-l` | 16/24 | 400 | 任务标题 |
 | `body-m` | 14/20 | 400 | 说明 |
 | `label-m` | 13/18 | 500 | 标签、菜单 |
-| `label-s` | 11/15 | 500 | 小眉标 |
-| `caption` | 11/15 | 400 | 辅助 |
+| `label-s` | 12/16 | 500 | 小标签，不低于 12px |
+| `caption` | 12/16 | 400 | 辅助 |
 | `num-m` / `num-s` | Inter | 600/500 | 时间列、统计数字 |
 | `button` | 15/20 | 500 | 按钮 |
 
-**数字**：时间/进度优先 Inter + `tabular-nums`；**日期条数字**在现行 App 中用 **Caveat**（产品选择，与 `num-m` 的 Inter 不同——实现以 §4.2 为准）。
+**数字**：时间/进度/日期条数字用 Inter + `tabular-nums`。Caveat 只用于页眉手写眉标。
 
 ### 3.6 间距、圆角、关键尺寸
 
@@ -167,7 +167,7 @@ Figma / 令牌名 `Type/*`：
 | 页头 | `.wc-script` / `.wc-page-title` / `.wc-page-hint` | 眉标 44rpx Caveat；标题 58rpx/600；副题 25rpx |
 | 分区标题 | `.wc-section-title` | 32rpx / 600 |
 | 角色名 | `.wc-role-name` | 32rpx / 600 |
-| 七日条 | `WeekNav` + `.wc-date-weekday` / `.wc-date-num` | 周几 22rpx；日期 48rpx Caveat；格高 144rpx；圆角 32rpx；gap 10rpx |
+| 七日条 | `WeekNav` + `.wc-date-weekday` / `.wc-date-num` | 周几 24rpx；日期 48rpx Inter；格高 144rpx；圆角 32rpx；gap 10rpx |
 | Sheet 标题 | `.wc-sheet-title` | 40rpx / 600 |
 
 **说明**：设计令牌字阶是 **px**（如标题 30）；uni-app 在 `theme.css` 用 **rpx** 适配 390 宽，与 [tokens/README.md §6](tokens/README.md) 一致，属刻意分层，不是两套品牌色。
@@ -201,7 +201,7 @@ Figma / 令牌名 `Type/*`：
 
 | 区域 | 规范要点 |
 |---|---|
-| TabBar | 三色：未选 meta、选中 olive-600；顺序：本周 · 今日 · 角色 |
+| TabBar | 未选 meta、选中 olive-700（`#506747`，对比度 ≥ 4.5:1）；顺序：本周 · 今日 · 角色 |
 | 本周页 | 页头 + `WeekNav`（与今日同组件）→ 激励卡 → 角色组 |
 | 今日页 | 页头 + `WeekNav` → 日进度 + FAB「记一件」→ 收集箱 → 8–20 时段 |
 | 角色页 | 页头 + 摘要 + 角色卡（洗底、色点、动物头像） |

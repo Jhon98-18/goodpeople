@@ -6,7 +6,7 @@
 <title>周罗盘 · 设计令牌预览 v0.3.0</title>
 <style>
 /* 周罗盘 Weekly Compass · design tokens — 由 tokens.source.json 生成，勿手改 */
-/* version 0.3.0 · generated 2026-12-23 */
+/* version 0.3.0 · generated 2026-12-24 */
 :root, page {
   /* ---- 原始色板 ---- */
   --wc-color-cream-0: #FFFFFF;
@@ -26,7 +26,7 @@
   --wc-color-olive-100: #D3DFBA;
   --wc-color-olive-200: #CADCAB;
   --wc-color-olive-500: #A7C08F;
-  --wc-color-olive-600: #7E9A6A;
+  --wc-color-olive-600: #506747;
   --wc-color-olive-700: #506747;
   --wc-color-moss-50: #F6F4EE;
   --wc-color-moss-100: #C7D5BE;
@@ -70,25 +70,25 @@
 
   /* ---- 角色色板 ---- */
   --wc-role-0: #E8A87C;
-  --wc-role-0-wash-start: #D3DFBA;
-  --wc-role-0-wash-end: #D3DFBA;
-  --wc-role-0-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-0-wash-start: #F6E4D8;
+  --wc-role-0-wash-end: #F3D8C8;
+  --wc-role-0-wash: linear-gradient(165deg, #F6E4D8 0%, #F3D8C8 100%);
   --wc-role-1: #D4B56A;
-  --wc-role-1-wash-start: #D3DFBA;
-  --wc-role-1-wash-end: #D3DFBA;
-  --wc-role-1-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-1-wash-start: #F4EBD4;
+  --wc-role-1-wash-end: #EBDFC0;
+  --wc-role-1-wash: linear-gradient(165deg, #F4EBD4 0%, #EBDFC0 100%);
   --wc-role-2: #7A9E8E;
-  --wc-role-2-wash-start: #D3DFBA;
-  --wc-role-2-wash-end: #D3DFBA;
-  --wc-role-2-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-2-wash-start: #DCE8E2;
+  --wc-role-2-wash-end: #D0DFD7;
+  --wc-role-2-wash: linear-gradient(165deg, #DCE8E2 0%, #D0DFD7 100%);
   --wc-role-3: #6B8FA3;
-  --wc-role-3-wash-start: #D3DFBA;
-  --wc-role-3-wash-end: #D3DFBA;
-  --wc-role-3-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-3-wash-start: #D9E4EB;
+  --wc-role-3-wash-end: #CDDBE4;
+  --wc-role-3-wash: linear-gradient(165deg, #D9E4EB 0%, #CDDBE4 100%);
   --wc-role-4: #C5B4E3;
-  --wc-role-4-wash-start: #D3DFBA;
-  --wc-role-4-wash-end: #D3DFBA;
-  --wc-role-4-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-4-wash-start: #EBE4F5;
+  --wc-role-4-wash-end: #E0D6F0;
+  --wc-role-4-wash: linear-gradient(165deg, #EBE4F5 0%, #E0D6F0 100%);
 
   /* ---- 间距 / 圆角 / 尺寸 / 描边 / 透明度 ---- */
   --wc-space-0: 0px;
@@ -201,14 +201,14 @@
   --wc-text-label-m-line: 18px;
   --wc-text-label-m-tracking: 0px;
   --wc-text-label-s-family: "HarmonyOS Sans SC", var(--wc-font-sans);
-  --wc-text-label-s-size: 11px;
+  --wc-text-label-s-size: 12px;
   --wc-text-label-s-weight: 500;
-  --wc-text-label-s-line: 15px;
-  --wc-text-label-s-tracking: 0.44px;
+  --wc-text-label-s-line: 16px;
+  --wc-text-label-s-tracking: 0.24px;
   --wc-text-caption-family: "HarmonyOS Sans SC", var(--wc-font-sans);
-  --wc-text-caption-size: 11px;
+  --wc-text-caption-size: 12px;
   --wc-text-caption-weight: 400;
-  --wc-text-caption-line: 15px;
+  --wc-text-caption-line: 16px;
   --wc-text-caption-tracking: 0px;
   --wc-text-num-m-family: "Inter", var(--wc-font-sans);
   --wc-text-num-m-size: 15px;
@@ -345,32 +345,32 @@
 <body>
 <div class="wrap">
   <h1>周罗盘 · 设计令牌 v0.3.0</h1>
-  <div class="sub">185 tokens · generated 2026-12-23 · 从 tokens.source.json 生成</div>
+  <div class="sub">185 tokens · generated 2026-12-24 · 从 tokens.source.json 生成</div>
 
   <h2>角色卡（洗底 + 细描边 + 单层阴影）</h2>
   <p class="hint">角色色只出现在色点、色轨、进度条和洗底上，永远不写正文。</p>
   <div class="roles">
-      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+      <div class="role-card" style="background:linear-gradient(165deg, #F6E4D8 0%, #F3D8C8 100%)">
         <div class="role-head"><span class="dot" style="background:#E8A87C"></span><b>杏</b><span class="badge">抽枝 3/4 天</span></div>
         <div class="bar"><i style="width:75%;background:#E8A87C"></i></div>
         <div class="role-goal">每周至少 3 天的锻炼时间</div>
       </div>
-      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+      <div class="role-card" style="background:linear-gradient(165deg, #F4EBD4 0%, #EBDFC0 100%)">
         <div class="role-head"><span class="dot" style="background:#D4B56A"></span><b>沙</b><span class="badge">抽枝 3/4 天</span></div>
         <div class="bar"><i style="width:75%;background:#D4B56A"></i></div>
         <div class="role-goal">每周至少 3 天的锻炼时间</div>
       </div>
-      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+      <div class="role-card" style="background:linear-gradient(165deg, #DCE8E2 0%, #D0DFD7 100%)">
         <div class="role-head"><span class="dot" style="background:#7A9E8E"></span><b>青</b><span class="badge">抽枝 3/4 天</span></div>
         <div class="bar"><i style="width:75%;background:#7A9E8E"></i></div>
         <div class="role-goal">每周至少 3 天的锻炼时间</div>
       </div>
-      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+      <div class="role-card" style="background:linear-gradient(165deg, #D9E4EB 0%, #CDDBE4 100%)">
         <div class="role-head"><span class="dot" style="background:#6B8FA3"></span><b>蓝</b><span class="badge">抽枝 3/4 天</span></div>
         <div class="bar"><i style="width:75%;background:#6B8FA3"></i></div>
         <div class="role-goal">每周至少 3 天的锻炼时间</div>
       </div>
-      <div class="role-card" style="background:linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%)">
+      <div class="role-card" style="background:linear-gradient(165deg, #EBE4F5 0%, #E0D6F0 100%)">
         <div class="role-head"><span class="dot" style="background:#C5B4E3"></span><b>紫</b><span class="badge">抽枝 3/4 天</span></div>
         <div class="bar"><i style="width:75%;background:#C5B4E3"></i></div>
         <div class="role-goal">每周至少 3 天的锻炼时间</div>
@@ -619,9 +619,9 @@
         <div class="sw-meta">#A7C08F</div>
       </div>
       <div class="sw">
-        <div class="chip" style="background:#7E9A6A"></div>
+        <div class="chip" style="background:#506747"></div>
         <div class="sw-name">olive.600</div>
-        <div class="sw-meta">#7E9A6A</div>
+        <div class="sw-meta">#506747</div>
       </div>
       <div class="sw">
         <div class="chip" style="background:#506747"></div>
@@ -696,12 +696,12 @@
         <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:13px;font-weight:500;line-height:18px;letter-spacing:0px">按角色浇灌这一周</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><b>type/label-s</b><span>11px / 15px · 500</span></div>
-        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:11px;font-weight:500;line-height:15px;letter-spacing:0.44px">按角色浇灌这一周</div>
+        <div class="type-meta"><b>type/label-s</b><span>12px / 16px · 500</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:12px;font-weight:500;line-height:16px;letter-spacing:0.24px">按角色浇灌这一周</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><b>type/caption</b><span>11px / 15px · 400</span></div>
-        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:11px;font-weight:400;line-height:15px;letter-spacing:0px">按角色浇灌这一周</div>
+        <div class="type-meta"><b>type/caption</b><span>12px / 16px · 400</span></div>
+        <div class="type-sample" style="font-family:'HarmonyOS Sans SC',var(--wc-font-sans);font-size:12px;font-weight:400;line-height:16px;letter-spacing:0px">按角色浇灌这一周</div>
       </div>
       <div class="type-row">
         <div class="type-meta"><b>type/num-m</b><span>15px / 18px · 600</span></div>

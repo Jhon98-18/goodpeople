@@ -77,8 +77,8 @@
         "$description": "品牌橄榄绿：主按钮、完成勾选"
       },
       "600": {
-        "$value": "#7E9A6A",
-        "$description": "Tab 选中"
+        "$value": "#506747",
+        "$description": "Tab 选中，对比度 ≥ 4.5:1"
       },
       "700": {
         "$value": "#506747",
@@ -266,11 +266,11 @@
         "$type": "color"
       },
       "wash-start": {
-        "$value": "#D3DFBA",
+        "$value": "#F6E4D8",
         "$type": "color"
       },
       "wash-end": {
-        "$value": "#D3DFBA",
+        "$value": "#F3D8C8",
         "$type": "color"
       },
       "ink": {
@@ -289,11 +289,11 @@
         "$type": "color"
       },
       "wash-start": {
-        "$value": "#D3DFBA",
+        "$value": "#F4EBD4",
         "$type": "color"
       },
       "wash-end": {
-        "$value": "#D3DFBA",
+        "$value": "#EBDFC0",
         "$type": "color"
       },
       "ink": {
@@ -311,11 +311,11 @@
         "$type": "color"
       },
       "wash-start": {
-        "$value": "#D3DFBA",
+        "$value": "#DCE8E2",
         "$type": "color"
       },
       "wash-end": {
-        "$value": "#D3DFBA",
+        "$value": "#D0DFD7",
         "$type": "color"
       },
       "ink": {
@@ -333,11 +333,11 @@
         "$type": "color"
       },
       "wash-start": {
-        "$value": "#D3DFBA",
+        "$value": "#D9E4EB",
         "$type": "color"
       },
       "wash-end": {
-        "$value": "#D3DFBA",
+        "$value": "#CDDBE4",
         "$type": "color"
       },
       "ink": {
@@ -355,11 +355,11 @@
         "$type": "color"
       },
       "wash-start": {
-        "$value": "#D3DFBA",
+        "$value": "#EBE4F5",
         "$type": "color"
       },
       "wash-end": {
-        "$value": "#D3DFBA",
+        "$value": "#E0D6F0",
         "$type": "color"
       },
       "ink": {
@@ -787,19 +787,19 @@
     "label-s": {
       "$value": {
         "fontFamily": "HarmonyOS Sans SC",
-        "fontSize": "11px",
+        "fontSize": "12px",
         "fontWeight": 500,
-        "lineHeight": "15px",
-        "letterSpacing": "0.44px"
+        "lineHeight": "16px",
+        "letterSpacing": "0.24px"
       },
-      "$description": "眉标（+0.04em）"
+      "$description": "小标签，不低于 12px"
     },
     "caption": {
       "$value": {
         "fontFamily": "HarmonyOS Sans SC",
-        "fontSize": "11px",
+        "fontSize": "12px",
         "fontWeight": 400,
-        "lineHeight": "15px",
+        "lineHeight": "16px",
         "letterSpacing": "0px"
       },
       "$description": "辅助说明、计数"

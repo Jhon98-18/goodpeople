@@ -2,6 +2,9 @@
 import { ref, computed } from 'vue'
 import Icon from '@/components/Icon.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import BottomSheet from '@/components/BottomSheet.vue'
+import OptionSheet from '@/components/OptionSheet.vue'
+import ConfirmSheet from '@/components/ConfirmSheet.vue'
 import RoleAnimalIcon from '@/components/RoleAnimalIcon.vue'
 import { useStore } from '@/composables/useStore'
 import { usePageHeight } from '@/composables/usePageHeight'
@@ -20,9 +23,11 @@ const newName = ref('')
 const newGoal = ref('')
 const addFormOpen = ref(false)
 const showArchived = ref(false)
+const moreRole = ref<Role | null>(null)
+const deleteRole = ref<Role | null>(null)
 
 const hasRoles = computed(() => store.sortedRoles.value.length > 0)
-const showAddForm = computed(() => addFormOpen.value || !hasRoles.value)
+const showAddForm = computed(() => addFormOpen.value)
 
 const focusWeekKey = computed(() => getWeekKey(parseDate(store.focusDate.value)))
 
@@ -82,50 +87,63 @@ function applyTemplate(name: string, goal: string) {
   showToast(`已加上「${name}」`)
 }
 
+const moreOptions = computed(() => {
+  const role = moreRole.value
+  if (!role) return []
+  return [role.status === 'paused' ? '重新启用' : '停用', '归档', '删除']
+})
+
+const deleteContent = computed(() => {
+  const role = deleteRole.value
+  if (!role) return ''
+  const impact = store.roleImpact(role.id)
+  return impact.total
+    ? `删除「${role.name}」会同时去掉 ${impact.weekly} 件本周要务、${impact.daily} 件今日事项。`
+    : `确定删除「${role.name}」吗？目前没有关联要务。`
+})
+
 function openMore(role: Role) {
-  const items = [
-    role.status === 'paused' ? '重新启用' : '停用',
-    '归档',
-    '删除',
-  ]
-  uni.showActionSheet({
-    itemList: items,
-    success: (res) => {
-      if (res.tapIndex === 0) {
-        store.setRoleStatus(role.id, role.status === 'paused' ? 'active' : 'paused')
-        showToast(role.status === 'paused' ? '已重新启用' : '已停用，本周先不出现')
-      } else if (res.tapIndex === 1) {
-        const snap = store.captureApp()
-        store.setRoleStatus(role.id, 'archived')
-        showToast('已归档', {
-          actionText: '撤销',
-          duration: 5000,
-          onAction: () => store.restoreApp(snap),
-        })
-      } else if (res.tapIndex === 2) {
-        confirmDelete(role)
-      }
-    },
-  })
+  moreRole.value = role
 }
 
-function confirmDelete(role: Role) {
-  const impact = store.roleImpact(role.id)
-  uni.showModal({
-    title: '删除角色',
-    content: impact.total
-      ? `删除「${role.name}」会同时去掉 ${impact.weekly} 件本周要务、${impact.daily} 件今日事项。`
-      : `确定删除「${role.name}」吗？目前没有关联要务。`,
-    success: (res) => {
-      if (!res.confirm) return
-      const snap = store.captureApp()
-      store.deleteRole(role.id)
-      showToast('已删除角色', {
-        actionText: '撤销',
-        duration: 5000,
-        onAction: () => store.restoreApp(snap),
-      })
-    },
+function closeMore() {
+  moreRole.value = null
+}
+
+function onMoreSelect(index: number) {
+  const role = moreRole.value
+  moreRole.value = null
+  if (!role) return
+  if (index === 0) {
+    store.setRoleStatus(role.id, role.status === 'paused' ? 'active' : 'paused')
+    showToast(role.status === 'paused' ? '已重新启用' : '已停用，本周先不出现')
+  } else if (index === 1) {
+    const snap = store.captureApp()
+    store.setRoleStatus(role.id, 'archived')
+    showToast('已归档', {
+      actionText: '撤销',
+      duration: 5000,
+      onAction: () => store.restoreApp(snap),
+    })
+  } else if (index === 2) {
+    deleteRole.value = role
+  }
+}
+
+function closeDelete() {
+  deleteRole.value = null
+}
+
+function confirmDelete() {
+  const role = deleteRole.value
+  deleteRole.value = null
+  if (!role) return
+  const snap = store.captureApp()
+  store.deleteRole(role.id)
+  showToast('已删除角色', {
+    actionText: '撤销',
+    duration: 5000,
+    onAction: () => store.restoreApp(snap),
   })
 }
 
@@ -203,18 +221,18 @@ function goalText(role: Role) {
               <view class="role-card__dot" />
               <text class="role-card__name wc-role-name">{{ role.name }}</text>
               <text v-if="role.status === 'paused'" class="role-card__badge">已停用</text>
+              <view class="role-card__actions">
+                <text class="role-card__btn" @tap="startEdit(role.id, role.name, role.goal)">编辑</text>
+                <view class="role-card__more" @tap="openMore(role)">
+                  <Icon name="more" :size="32" />
+                </view>
+              </view>
             </view>
             <text class="role-card__goal">{{ goalText(role) }}</text>
           </view>
-          <view class="role-card__actions">
-            <text class="role-card__btn" @tap="startEdit(role.id, role.name, role.goal)">编辑</text>
-            <view class="role-card__more" @tap="openMore(role)">
-              <Icon name="more" :size="32" />
-            </view>
-          </view>
         </view>
         <text class="role-card__meta">
-          计划 {{ weeklyStats(role.id).total }} · 完成 {{ weeklyStats(role.id).done }} · 已排入 {{ store.roleScheduledCount(role.id, focusWeekKey) }}
+          计划 {{ weeklyStats(role.id).total }} · 完成 {{ weeklyStats(role.id).done }} · 已排时段 {{ store.roleScheduledCount(role.id, focusWeekKey) }}
         </text>
       </template>
     </view>
@@ -224,8 +242,11 @@ function goalText(role: Role) {
       v-if="!hasRoles"
       class="roles-empty"
       title="还没有角色，可以从下面的模板开始"
-      script="Every role starts with you."
+      hint="点一个模板，或自己写一个角色"
     />
+    <view v-if="!hasRoles" class="roles-empty__cta m3-btn-filled" @tap="addFormOpen = true">
+      <text>自己添加角色</text>
+    </view>
 
     <view v-if="!hasRoles || store.sortedRoles.value.length < 3" class="templates">
       <text class="templates__title">温和建议，不会覆盖已有角色</text>
@@ -244,8 +265,7 @@ function goalText(role: Role) {
       <text>角色建议不超过 {{ SUGGESTED_ROLE_MAX }} 个，仍可继续添加。</text>
     </view>
 
-    <view v-if="showAddForm" class="add-card">
-      <text class="add-card__title m3-card-title">添加角色</text>
+    <BottomSheet :open="showAddForm" title="添加角色" @close="cancelAdd">
       <input v-model="newName" class="input m3-input" placeholder="如：自我照顾、认真工作" />
       <textarea
         v-model="newGoal"
@@ -254,12 +274,28 @@ function goalText(role: Role) {
         :maxlength="200"
       />
       <view class="btn-row">
-        <view class="add-card__submit m3-btn-filled" @tap="addRole">
-          <Icon name="plus" :size="32" />
-        </view>
-        <text v-if="hasRoles" class="m3-btn-outline" @tap="cancelAdd">取消</text>
+        <text class="m3-btn-filled" @tap="addRole">添加</text>
+        <text class="m3-btn-outline" @tap="cancelAdd">取消</text>
       </view>
-    </view>
+    </BottomSheet>
+
+    <OptionSheet
+      :open="!!moreRole"
+      title="角色操作"
+      :options="moreOptions"
+      :danger-index="2"
+      @close="closeMore"
+      @select="onMoreSelect"
+    />
+    <ConfirmSheet
+      :open="!!deleteRole"
+      title="删除角色"
+      :content="deleteContent"
+      confirm-text="删除"
+      danger
+      @close="closeDelete"
+      @confirm="confirmDelete"
+    />
 
     <view v-if="store.archivedRoles.value.length" class="archived">
       <text class="archived__toggle" @tap="showArchived = !showArchived">
@@ -318,7 +354,10 @@ function goalText(role: Role) {
 
 .page__add-pill {
   flex-shrink: 0;
-  padding: 12rpx 24rpx;
+  min-height: var(--md-touch-min);
+  padding: 0 24rpx;
+  display: inline-flex;
+  align-items: center;
   border-radius: 999rpx;
   background: var(--md-color-primary);
   color: var(--md-color-on-primary);
@@ -353,6 +392,7 @@ function goalText(role: Role) {
 .role-card__row {
   display: flex;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 20rpx;
 }
 
@@ -369,6 +409,12 @@ function goalText(role: Role) {
   display: flex;
   align-items: center;
   gap: 10rpx;
+  min-width: 0;
+}
+
+.role-card__name {
+  flex: 1;
+  min-width: 0;
 }
 
 .role-card__dot {
@@ -383,7 +429,7 @@ function goalText(role: Role) {
 }
 
 .role-card__badge {
-  font-size: 20rpx;
+  font-size: var(--md-type-label-small);
   color: var(--text-secondary);
 }
 
@@ -393,6 +439,7 @@ function goalText(role: Role) {
   font-size: 24rpx;
   line-height: 1.45;
   color: var(--text-primary);
+  word-break: break-word;
 }
 
 .role-card__meta {
@@ -401,7 +448,9 @@ function goalText(role: Role) {
   font-size: var(--md-type-body-small);
   line-height: 1.4;
   color: var(--text-secondary);
-  white-space: nowrap;
+  white-space: normal;
+  font-family: var(--md-font-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .role-card__actions {
@@ -410,25 +459,25 @@ function goalText(role: Role) {
   align-items: center;
   gap: 8rpx;
   flex-shrink: 0;
-  padding-top: 4rpx;
+  margin-left: auto;
 }
 
 .role-card__btn {
   min-width: 88rpx;
-  min-height: 56rpx;
+  min-height: var(--md-touch-min);
   text-align: center;
   padding: 0 18rpx;
   border-radius: 999rpx;
   border: 1rpx solid var(--md-color-outline);
   background: var(--bg-surface);
   color: var(--md-color-script);
-  font-size: 24rpx;
-  line-height: 56rpx;
+  font-size: var(--md-type-body-small);
+  line-height: var(--md-touch-min);
 }
 
 .role-card__more {
-  width: 56rpx;
-  height: 56rpx;
+  width: var(--md-touch-min);
+  height: var(--md-touch-min);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -438,6 +487,10 @@ function goalText(role: Role) {
 
 .roles-empty {
   margin-bottom: var(--md-spacing-lg);
+}
+
+.roles-empty__cta {
+  margin: 0 auto var(--md-spacing-lg);
 }
 
 .templates {
@@ -455,7 +508,9 @@ function goalText(role: Role) {
 }
 
 .templates__row {
+  min-height: var(--md-touch-min);
   padding: 14rpx 0;
+  box-sizing: border-box;
 }
 
 .templates__name {
@@ -475,14 +530,6 @@ function goalText(role: Role) {
   margin-bottom: 20rpx;
   font-size: var(--md-type-body-small);
   color: var(--text-secondary);
-}
-
-.add-card {
-  background: var(--md-color-surface-container);
-  border: var(--md-stroke-hairline) solid var(--md-color-outline-variant);
-  border-radius: var(--md-shape-lg);
-  padding: var(--md-spacing-lg) var(--md-spacing-md);
-  margin-bottom: var(--md-spacing-lg);
 }
 
 .input,
@@ -506,15 +553,20 @@ function goalText(role: Role) {
 
 .archived__toggle,
 .archived__restore {
-  font-size: 24rpx;
+  min-height: var(--md-touch-min);
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--md-type-body-small);
   color: var(--md-color-script);
 }
 
 .archived__row {
   display: flex;
   justify-content: space-between;
-  padding: 16rpx 0;
+  align-items: center;
+  min-height: var(--md-touch-min);
+  padding: 8rpx 0;
   color: var(--text-secondary);
-  font-size: 26rpx;
+  font-size: var(--md-type-body-medium);
 }
 </style>

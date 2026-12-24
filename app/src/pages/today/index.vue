@@ -10,6 +10,8 @@ import SwipeAction from '@/components/SwipeAction.vue'
 import Icon from '@/components/Icon.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import WeekNav, { type DayDot } from '@/components/WeekNav.vue'
+import OptionSheet from '@/components/OptionSheet.vue'
+import PromptSheet from '@/components/PromptSheet.vue'
 import { useStore } from '@/composables/useStore'
 import { useTaskDrag, type DragItem, type DropResult } from '@/composables/useTaskDrag'
 import { showToast } from '@/composables/useToast'
@@ -42,6 +44,7 @@ let confirmationKey = 0
 watch(selectedDate, () => {
   confirmedSlot.value = null
   scrollTarget.value = ''
+  nextTick(() => scrollToNow())
 })
 const currentHour = ref(new Date().getHours())
 const currentMinute = ref(new Date().getMinutes())
@@ -52,6 +55,9 @@ const newPendingTitle = ref('')
 const editingId = ref<string | null>(null)
 const editingTitle = ref('')
 const swipeOpenId = ref<string | null>(null)
+const promptOpen = ref(false)
+const pendingPickHour = ref<number | null>(null)
+const scheduleTaskId = ref<string | null>(null)
 /** 拖拽贴边滚动直接改 DOM，不绑 scroll-top，避免整页重绘和松手回弹 */
 const scrollRef = ref<unknown>(null)
 let onEdgeScrolled: (() => void) | null = null
@@ -67,10 +73,24 @@ function refreshNow() {
   currentMinute.value = now.getMinutes()
 }
 
+function scrollToNow() {
+  if (!isToday(selectedDate.value)) return
+  const hour = currentHour.value
+  const target = scheduleHours.includes(hour)
+    ? hour
+    : (scheduleHours.find((item) => item >= hour) ?? scheduleHours[scheduleHours.length - 1])
+  if (target == null) return
+  scrollTarget.value = ''
+  nextTick(() => {
+    scrollTarget.value = `slot-${target}`
+  })
+}
+
 function onPageShow() {
   refreshScrollMetrics()
   refreshNotifyPermission()
   syncTaskReminders(store.state.dailyTasks, (id) => (id ? store.getRole(id)?.name : '') ?? '')
+  scrollToNow()
 }
 
 onMounted(() => {
@@ -247,13 +267,32 @@ function scheduleFirstPending(hour: number) {
     scheduleDaily(pending[0].id, hour, true)
     return
   }
-  uni.showActionSheet({
-    itemList: pending.map((t) => t.title),
-    success: (res) => {
-      const task = pending[res.tapIndex]
-      if (task) scheduleDaily(task.id, hour, true)
-    },
-  })
+  pendingPickHour.value = hour
+}
+
+function closePendingPick() {
+  pendingPickHour.value = null
+}
+
+function onPendingPick(index: number) {
+  const hour = pendingPickHour.value
+  const task = pendingTasks.value[index]
+  pendingPickHour.value = null
+  if (hour != null && task) scheduleDaily(task.id, hour, true)
+}
+
+function openSchedule(taskId: string) {
+  scheduleTaskId.value = taskId
+}
+
+function closeSchedule() {
+  scheduleTaskId.value = null
+}
+
+function onSchedulePick(index: number) {
+  const taskId = scheduleTaskId.value
+  scheduleTaskId.value = null
+  if (taskId) pickScheduleTime(taskId, index)
 }
 
 const dayDots = computed(() => {
@@ -271,24 +310,24 @@ const dayDots = computed(() => {
 })
 
 function promptQuickAdd() {
-  uni.showModal({
-    title: '记一件',
-    editable: true,
-    placeholderText: '先放进待分配',
-    success: (res) => {
-      const title = res.content?.trim()
-      if (!res.confirm || !title) return
-      store.addDailyTask(selectedDate.value, title, null, null, null)
-      showToast('已记下')
-    },
-  })
+  promptOpen.value = true
+}
+
+function submitQuickAdd(title: string) {
+  store.addDailyTask(selectedDate.value, title, null, null, null)
+  promptOpen.value = false
+  showToast('已记下')
 }
 
 function emptySlotHint(hour: number) {
-  if (hour === 12 || hour === 13) return '午间休息，好好吃饭'
-  if (hour >= 18) return '留一点空白'
-  if (hour <= 9) return '慢慢开始'
-  return '留一点空白'
+  if (hour === 8) return '慢慢开始'
+  if (hour === 12) return '午间休息，好好吃饭'
+  if (hour === 18) return '晚上留一点空白'
+  return ''
+}
+
+function isPastHour(hour: number) {
+  return isToday(selectedDate.value) && hour < currentHour.value
 }
 
 function tasksAtHour(hour: number) {
@@ -325,14 +364,21 @@ function cancelAdd() {
 
 function submitAdd() {
   const title = newTaskTitle.value.trim()
-  if (!title || addingHour.value == null) return
+  if (addingHour.value == null) return
+  if (!title) {
+    showToast('先写下这一件')
+    return
+  }
   store.addDailyTask(selectedDate.value, title, null, null, addingHour.value)
   cancelAdd()
 }
 
 function addPendingTask() {
   const title = newPendingTitle.value.trim()
-  if (!title) return
+  if (!title) {
+    showToast('先写下今天要做的事')
+    return
+  }
   store.addDailyTask(selectedDate.value, title, null, null, null)
   newPendingTitle.value = ''
 }
@@ -472,6 +518,9 @@ function onScrollTouchMove(e: unknown) {
           title="这一角还空着"
           hint="先把今天要做的事放进来吧"
         />
+        <view v-if="!pendingTasks.length" class="pending__cta" @tap="promptQuickAdd">
+          <text>先记一件</text>
+        </view>
 
         <SwipeAction
           v-for="task in pendingTasks"
@@ -506,7 +555,7 @@ function onScrollTouchMove(e: unknown) {
               :edit-title="editingTitle"
               @update:edit-title="editingTitle = $event"
               @toggle="(pos) => onItemTap(() => onComplete(task, pos))"
-              @schedule="(index) => pickScheduleTime(task.id, index)"
+              @schedule-tap="openSchedule(task.id)"
               @title-tap="onItemTap(() => startEdit(task))"
               @save="(title) => saveEdit(task.id, title)"
             />
@@ -542,6 +591,7 @@ function onScrollTouchMove(e: unknown) {
             'schedule-row--active': addingHour === hour,
             'schedule-row--drop': isDropTarget(hour),
             'schedule-row--toned': !!hourRoleTone(hour),
+            'schedule-row--past': isPastHour(hour),
           }"
           :style="hourRoleTone(hour) ? { '--slot-role': hourRoleTone(hour) } : undefined"
         >
@@ -610,15 +660,15 @@ function onScrollTouchMove(e: unknown) {
               class="slot-empty"
               @tap="scheduleFirstPending(hour)"
             >
-              <text class="slot-empty__text">{{ emptySlotHint(hour) }}</text>
-              <text class="slot-empty__plus">{{ pendingCount ? '排入收集箱' : '+ 排入' }}</text>
+              <text v-if="emptySlotHint(hour)" class="slot-empty__text">{{ emptySlotHint(hour) }}</text>
+              <text class="slot-empty__plus">安排任务</text>
             </view>
             <view
               v-else-if="!coveringTask(hour)"
               class="schedule-row__more"
               @tap="startAdd(hour)"
             >
-              <Icon name="plus" :size="36" />
+              <text class="schedule-row__more-text">再加一件</text>
             </view>
 
             <view
@@ -661,6 +711,27 @@ function onScrollTouchMove(e: unknown) {
     <DragOverlayHost />
     <ToastHost />
     <CelebrationBurst />
+    <PromptSheet
+      :open="promptOpen"
+      title="记一件"
+      placeholder="先放进待分配"
+      @close="promptOpen = false"
+      @submit="submitQuickAdd"
+    />
+    <OptionSheet
+      :open="pendingPickHour != null"
+      title="安排哪一件"
+      :options="pendingTasks.map((task) => task.title)"
+      @close="closePendingPick"
+      @select="onPendingPick"
+    />
+    <OptionSheet
+      :open="!!scheduleTaskId"
+      title="安排时间"
+      :options="scheduleTimes"
+      @close="closeSchedule"
+      @select="onSchedulePick"
+    />
   </view>
 </template>
 
@@ -715,7 +786,10 @@ function onScrollTouchMove(e: unknown) {
 .section__back {
   flex-shrink: 0;
   margin-top: 12rpx;
-  font-size: 24rpx;
+  min-height: var(--md-touch-min);
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--md-type-body-small);
   color: var(--md-color-script);
 }
 
@@ -733,12 +807,17 @@ function onScrollTouchMove(e: unknown) {
 }
 
 .day-progress-row__frac {
-  font-size: 24rpx;
+  font-family: var(--md-font-num);
+  font-size: var(--md-type-body-small);
   color: var(--md-color-script);
+  font-variant-numeric: tabular-nums;
 }
 
 .day-progress-row__fab {
-  padding: 12rpx 28rpx;
+  min-height: var(--md-touch-min);
+  padding: 0 28rpx;
+  display: inline-flex;
+  align-items: center;
   border-radius: 999rpx;
   background: var(--md-color-primary);
   color: var(--md-color-on-primary);
@@ -776,6 +855,25 @@ function onScrollTouchMove(e: unknown) {
 
 .pending__title {
   color: var(--md-color-on-surface);
+}
+
+.pending__cta {
+  align-self: center;
+  min-height: var(--md-touch-min);
+  margin: 8rpx auto 16rpx;
+  padding: 0 32rpx;
+  border-radius: 999rpx;
+  background: var(--md-color-primary);
+  color: var(--md-color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--md-type-label-large);
+  font-weight: 500;
+}
+
+.pending__cta text {
+  color: inherit;
+  font-size: inherit;
 }
 
 
@@ -816,6 +914,14 @@ function onScrollTouchMove(e: unknown) {
 .schedule-row--drop .schedule-row__body {
   background: var(--md-color-drop-tint-strong);
   border-radius: 0 var(--md-shape-md) var(--md-shape-md) 0;
+}
+
+.schedule-row--past {
+  opacity: 0.55;
+}
+
+.task-drag--schedule {
+  width: 100%;
 }
 
 .schedule-row__hour {
@@ -883,13 +989,15 @@ function onScrollTouchMove(e: unknown) {
 }
 
 .slot-empty__plus {
-  font-size: 22rpx;
+  margin-left: auto;
+  font-size: var(--md-type-body-small);
   line-height: 1;
-  color: var(--text-muted);
+  color: var(--md-color-script);
+  font-weight: 500;
 }
 
 .slot-empty__text {
-  font-size: 22rpx;
+  font-size: var(--md-type-body-small);
   color: var(--text-muted);
 }
 
@@ -903,7 +1011,7 @@ function onScrollTouchMove(e: unknown) {
 }
 
 .slot-span__text {
-  font-size: 22rpx;
+  font-size: var(--md-type-body-small);
   color: var(--text-secondary);
 }
 
@@ -920,14 +1028,14 @@ function onScrollTouchMove(e: unknown) {
 
 .day-close__title {
   display: block;
-  font-size: 26rpx;
+  font-size: var(--md-type-body-medium);
   color: var(--md-color-script);
 }
 
 .day-close__text {
   display: block;
   margin-top: 6rpx;
-  font-size: 22rpx;
+  font-size: var(--md-type-body-small);
   color: var(--text-secondary);
 }
 
@@ -948,9 +1056,14 @@ function onScrollTouchMove(e: unknown) {
   gap: var(--md-spacing-xs);
   font-size: var(--md-type-body-small);
   color: var(--md-color-muted);
-  min-height: 56rpx;
+  min-height: var(--md-touch-min);
   padding-left: var(--md-spacing-xs);
   margin-top: var(--md-spacing-xs);
+}
+
+.schedule-row__more-text {
+  font-size: var(--md-type-body-small);
+  color: var(--md-color-script);
 }
 
 /* "现在"指示线：定位在当前小时行内，分钟精度 */
@@ -979,6 +1092,7 @@ function onScrollTouchMove(e: unknown) {
   background: var(--md-color-secondary);
   color: var(--md-color-on-secondary);
   font-size: var(--md-type-label-small);
+  font-family: var(--md-font-num);
   border-radius: var(--md-button-radius);
   line-height: 1.6;
 }
@@ -1012,14 +1126,14 @@ function onScrollTouchMove(e: unknown) {
 
 .add-inline__ok {
   flex-shrink: 0;
-  min-height: 56rpx;
+  min-height: var(--md-touch-min-sm);
   min-width: auto;
   padding: 0 var(--md-spacing-md);
 }
 
 .add-inline__cancel {
   flex-shrink: 0;
-  min-height: 56rpx;
+  min-height: var(--md-touch-min-sm);
   min-width: auto;
   padding: 0 var(--md-spacing-md);
 }
