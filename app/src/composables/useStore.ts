@@ -310,7 +310,9 @@ export function useStore() {
   }
 
   function deleteDailyTask(id: string) {
+    const task = state.dailyTasks.find((t) => t.id === id)
     state.dailyTasks = state.dailyTasks.filter((t) => t.id !== id)
+    if (task?.weeklyTaskId) syncWeeklyDoneFromDailies(task.weeklyTaskId)
     persist()
   }
 

@@ -147,7 +147,7 @@ if ($content -notmatch 'buildToolsVersion') {
     $content = $content -replace "buildToolsVersion\s+'[^']+'", "buildToolsVersion '36.0.0'"
 }
 $content = $content -replace 'minSdkVersion\s+\d+', 'minSdkVersion 21'
-$content = $content -replace 'targetSdkVersion\s+\d+', 'targetSdkVersion 33'
+$content = $content -replace 'targetSdkVersion\s+\d+', 'targetSdkVersion 36'
 if ($content -notmatch 'packagingOptions') {
     $content = $content -replace "aaptOptions \{", @"
 packagingOptions {

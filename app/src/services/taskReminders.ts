@@ -55,7 +55,7 @@ function notificationsEnabled(): boolean {
     const nm = main.getSystemService('notification')
     return nm.areNotificationsEnabled() !== false
   } catch {
-    return true
+    return false
   }
 }
 
@@ -72,7 +72,7 @@ function canExactAlarm(): boolean {
   } catch {
     /* ignore */
   }
-  return true
+  return false
 }
 
 export function refreshNotifyPermission() {
@@ -227,6 +227,7 @@ function persistPlanForBoot(items: readonly ReminderPlanItem[]) {
     plus.android.importClass(prefs)
     const editor = prefs.edit()
     editor.putString('plan', json)
+    editor.putString('ids', JSON.stringify(items.map((item) => item.nid)))
     editor.apply()
   } catch (err) {
     console.warn('[remind] persist boot plan', err)
@@ -284,6 +285,10 @@ function scheduleAlarm(main: AndroidAny, item: ReminderPlanItem) {
   const am = main.getSystemService('alarm')
   plus.android.importClass(am)
   const sdk = androidSdkInt()
+  if (sdk >= 31 && !canExactAlarm()) {
+    am.set(AlarmManager.RTC_WAKEUP, item.fireAt, pi)
+    return
+  }
   try {
     if (sdk >= 23) {
       am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, item.fireAt, pi)
