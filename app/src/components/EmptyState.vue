@@ -84,7 +84,7 @@ const isWideArt = computed(() => props.art.includes('today-empty-cat'))
 }
 
 .empty__hint {
-  font-size: 24rpx;
+  font-size: var(--md-type-body-small);
   font-weight: 400;
   line-height: 1.45;
   color: var(--wc-text-meta);

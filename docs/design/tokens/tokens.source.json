@@ -25,7 +25,7 @@
       "100": { "$value": "#D3DFBA", "$description": "主色浅底、选中 chip、角色洗底" },
       "200": { "$value": "#CADCAB", "$description": "选中日" },
       "500": { "$value": "#A7C08F", "$description": "品牌橄榄绿：主按钮、完成勾选" },
-      "600": { "$value": "#7E9A6A", "$description": "Tab 选中" },
+      "600": { "$value": "#506747", "$description": "Tab 选中，对比度 ≥ 4.5:1" },
       "700": { "$value": "#506747", "$description": "橄榄绿文字、眉标、焦点环" }
     },
     "moss": {
@@ -94,36 +94,36 @@
     "0": {
       "name": { "$value": "杏", "$type": "string" },
       "fill": { "$value": "#E8A87C", "$type": "color" },
-      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
-      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-start": { "$value": "#F6E4D8", "$type": "color" },
+      "wash-end": { "$value": "#F3D8C8", "$type": "color" },
       "ink": { "$value": "#8A5A38", "$type": "color", "$description": "角色色上可读的文字（如需要）" }
     },
     "1": {
       "name": { "$value": "沙", "$type": "string" },
       "fill": { "$value": "#D4B56A", "$type": "color" },
-      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
-      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-start": { "$value": "#F4EBD4", "$type": "color" },
+      "wash-end": { "$value": "#EBDFC0", "$type": "color" },
       "ink": { "$value": "#7A6730", "$type": "color" }
     },
     "2": {
       "name": { "$value": "青", "$type": "string" },
       "fill": { "$value": "#7A9E8E", "$type": "color" },
-      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
-      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-start": { "$value": "#DCE8E2", "$type": "color" },
+      "wash-end": { "$value": "#D0DFD7", "$type": "color" },
       "ink": { "$value": "#3E6247", "$type": "color" }
     },
     "3": {
       "name": { "$value": "蓝", "$type": "string" },
       "fill": { "$value": "#6B8FA3", "$type": "color" },
-      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
-      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-start": { "$value": "#D9E4EB", "$type": "color" },
+      "wash-end": { "$value": "#CDDBE4", "$type": "color" },
       "ink": { "$value": "#3B5D68", "$type": "color" }
     },
     "4": {
       "name": { "$value": "紫", "$type": "string" },
       "fill": { "$value": "#C5B4E3", "$type": "color" },
-      "wash-start": { "$value": "#D3DFBA", "$type": "color" },
-      "wash-end": { "$value": "#D3DFBA", "$type": "color" },
+      "wash-start": { "$value": "#EBE4F5", "$type": "color" },
+      "wash-end": { "$value": "#E0D6F0", "$type": "color" },
       "ink": { "$value": "#5B4C86", "$type": "color" }
     },
     "wash-angle": { "$value": "165deg", "$type": "dimension", "$description": "洗底渐变方向，5 色统一" }
@@ -296,11 +296,11 @@
       "$description": "区块标签、菜单项、日期"
     },
     "label-s": {
-      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "11px", "fontWeight": 500, "lineHeight": "15px", "letterSpacing": "0.44px" },
-      "$description": "眉标（+0.04em）"
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "12px", "fontWeight": 500, "lineHeight": "16px", "letterSpacing": "0.24px" },
+      "$description": "小标签，不低于 12px"
     },
     "caption": {
-      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "11px", "fontWeight": 400, "lineHeight": "15px", "letterSpacing": "0px" },
+      "$value": { "fontFamily": "HarmonyOS Sans SC", "fontSize": "12px", "fontWeight": 400, "lineHeight": "16px", "letterSpacing": "0px" },
       "$description": "辅助说明、计数"
     },
     "num-m": {

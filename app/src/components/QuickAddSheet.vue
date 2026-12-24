@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import BottomSheet from '@/components/BottomSheet.vue'
+import { showToast } from '@/composables/useToast'
 import type { Role } from '@/types'
 
 const props = defineProps<{
@@ -32,7 +33,14 @@ watch(
 
 function submit() {
   const text = title.value.trim()
-  if (!text || !roleId.value) return
+  if (!text) {
+    showToast('先写下这一件要务')
+    return
+  }
+  if (!roleId.value) {
+    showToast('先选一个角色')
+    return
+  }
   emit('submit', { roleId: roleId.value, date: date.value, title: text })
 }
 </script>
@@ -77,7 +85,7 @@ function submit() {
 .quick__label {
   display: block;
   margin: 8rpx 0 12rpx;
-  font-size: 22rpx;
+  font-size: var(--md-type-label-small);
   color: var(--text-secondary);
 }
 
@@ -89,11 +97,14 @@ function submit() {
 }
 
 .quick__chip {
-  padding: 10rpx 20rpx;
+  min-height: var(--md-touch-min-sm);
+  padding: 0 24rpx;
   border-radius: 999rpx;
   background: var(--md-color-surface-variant);
   color: var(--text-secondary);
-  font-size: 24rpx;
+  font-size: var(--md-type-body-small);
+  display: inline-flex;
+  align-items: center;
 }
 
 .quick__chip--on {
@@ -121,10 +132,15 @@ function submit() {
 
 .quick__cancel,
 .quick__ok {
-  padding: 14rpx 28rpx;
+  min-height: var(--md-touch-min);
+  min-width: var(--md-touch-min);
+  padding: 0 28rpx;
   border-radius: 999rpx;
   font-size: var(--md-type-label-large);
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .quick__cancel { color: var(--text-secondary); }

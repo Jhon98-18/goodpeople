@@ -21,16 +21,16 @@
   --md-color-display: var(--wc-text-primary);
   --md-color-primary-light: var(--wc-accent-primary-soft);
   --accent-danger-soft: var(--wc-accent-danger);
-  --md-role-wash-0: var(--wc-color-olive-100);
-  --md-role-wash-1: var(--wc-color-olive-100);
-  --md-role-wash-2: var(--wc-color-olive-100);
-  --md-role-wash-3: var(--wc-color-olive-100);
-  --md-role-wash-4: var(--wc-color-olive-100);
-  --md-role-tag-0: var(--wc-color-olive-100);
-  --md-role-tag-1: var(--wc-color-olive-100);
-  --md-role-tag-2: var(--wc-color-olive-100);
-  --md-role-tag-3: var(--wc-color-olive-100);
-  --md-role-tag-4: var(--wc-color-olive-100);
+  --md-role-wash-0: var(--wc-role-0-wash);
+  --md-role-wash-1: var(--wc-role-1-wash);
+  --md-role-wash-2: var(--wc-role-2-wash);
+  --md-role-wash-3: var(--wc-role-3-wash);
+  --md-role-wash-4: var(--wc-role-4-wash);
+  --md-role-tag-0: var(--wc-role-0-wash-start);
+  --md-role-tag-1: var(--wc-role-1-wash-start);
+  --md-role-tag-2: var(--wc-role-2-wash-start);
+  --md-role-tag-3: var(--wc-role-3-wash-start);
+  --md-role-tag-4: var(--wc-role-4-wash-start);
   --md-color-surface-container-highest: var(--wc-color-olive-100);
   --md-color-toast-accent: var(--wc-accent-primary);
 
@@ -68,11 +68,11 @@
   --md-type-role: 32rpx;
   --md-type-body-large: 28rpx;
   --md-type-body-medium: 26rpx;
-  --md-type-body-small: 22rpx;
-  --md-type-label-large: 24rpx;
-  --md-type-label-small: 20rpx;
-  --md-type-hint: 25rpx;
-  --md-date-weekday-size: 22rpx;
+  --md-type-body-small: 24rpx;
+  --md-type-label-large: 26rpx;
+  --md-type-label-small: 24rpx;
+  --md-type-hint: 26rpx;
+  --md-date-weekday-size: 24rpx;
   --md-date-num-size: 48rpx;
   --md-date-chip-height: 144rpx;
   --md-date-chip-radius: 32rpx;
@@ -88,7 +88,7 @@
   --md-card-radius: 32rpx;
   --md-chip-radius: 16rpx;
   --md-touch-min: 96rpx;
-  --md-touch-min-sm: 72rpx;
+  --md-touch-min-sm: 88rpx;
   --md-checkbox-size: 42rpx;
   --md-navbar-height: 160rpx;
 
@@ -121,6 +121,7 @@
 /* 三页共用页头、边距与对应模块字阶 */
 .wc-page-inset {
   padding: var(--md-page-inset);
+  padding-top: calc(var(--md-page-inset) + env(safe-area-inset-top));
   padding-bottom: calc(var(--md-page-pad-bottom) + env(safe-area-inset-bottom));
   box-sizing: border-box;
 }
@@ -184,9 +185,9 @@
 }
 
 .wc-date-num {
-  font-family: var(--md-font-script);
+  font-family: var(--md-font-num);
   font-size: var(--md-date-num-size);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1;
   color: var(--md-color-on-surface);
   font-variant-numeric: tabular-nums;
@@ -268,7 +269,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--md-spacing-xs);
-  min-height: 64rpx;
+  min-height: var(--md-touch-min-sm);
   padding: 0 var(--md-spacing-md);
   border-radius: var(--md-button-radius);
   background: transparent;
@@ -457,6 +458,18 @@
   position: relative;
 }
 
+@media (min-width: 600px) {
+  .page-root {
+    align-items: center;
+  }
+
+  .page-scroll,
+  .page,
+  .scroll-inner {
+    width: min(480px, 100%);
+  }
+}
+
 .page-scroll {
   flex: 1;
   height: 0;
@@ -580,10 +593,10 @@
 /* 可点：实心橄榄小圆钮 */
 .add-row__btn {
   flex-shrink: 0;
-  width: 56rpx;
-  height: 56rpx;
-  min-width: 56rpx;
-  min-height: 56rpx;
+  width: var(--md-touch-min-sm);
+  height: var(--md-touch-min-sm);
+  min-width: var(--md-touch-min-sm);
+  min-height: var(--md-touch-min-sm);
   padding: 0;
   border-radius: 50%;
   background: var(--md-color-primary);

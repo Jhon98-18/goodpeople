@@ -174,12 +174,12 @@ defineExpose({ close, isOpen: () => offset.value < -OPEN_THRESHOLD })
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--md-color-surface-container-highest);
+  background: var(--wc-accent-danger-soft);
   border-radius: 0 var(--md-shape-md) var(--md-shape-md) 0;
 }
 
 .swipe__action-text {
-  color: var(--md-color-on-surface-variant);
+  color: var(--wc-accent-danger-text);
   font-size: var(--md-type-label-large);
   font-weight: 500;
 }

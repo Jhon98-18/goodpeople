@@ -42,7 +42,7 @@ watch(toastVisible, (v) => {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: calc(env(safe-area-inset-bottom) + 24rpx);
+  bottom: calc(env(safe-area-inset-bottom) + 168rpx);
   display: flex;
   justify-content: center;
   z-index: 99990;
@@ -52,7 +52,7 @@ watch(toastVisible, (v) => {
 /* H5 的 tabBar 固定在视口底部，toast 需额外让位；App 端 tabBar 在 webview 之外 */
 /* #ifdef H5 */
 .toast-host {
-  bottom: calc(env(safe-area-inset-bottom) + 124rpx);
+  bottom: calc(env(safe-area-inset-bottom) + 220rpx);
 }
 /* #endif */
 

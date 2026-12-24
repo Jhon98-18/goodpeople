@@ -139,14 +139,16 @@ function onDay(date: Date) {
 .week-nav__range {
   flex: 1;
   min-width: 0;
-  font-size: 24rpx;
-  color: var(--md-color-muted);
+  font-family: var(--md-font-num);
+  font-size: var(--md-type-body-small);
+  color: var(--md-color-on-surface-variant);
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .week-nav__shift {
-  width: 52rpx;
-  height: 52rpx;
+  width: var(--md-touch-min);
+  height: var(--md-touch-min);
   border-radius: 50%;
   background: var(--md-color-secondary-container);
   color: var(--md-color-script);

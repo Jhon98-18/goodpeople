@@ -132,6 +132,11 @@ page {
   background: transparent !important;
 }
 
+.uni-tabbar__label {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+}
+
 .uni-tabbar__icon,
 .uni-tabbar__icon img {
   background: transparent !important;

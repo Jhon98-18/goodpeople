@@ -1,5 +1,5 @@
 /* 周罗盘 Weekly Compass · design tokens — 由 tokens.source.json 生成，勿手改 */
-/* version 0.3.0 · generated 2026-12-23 */
+/* version 0.3.0 · generated 2026-12-24 */
 :root, page {
   /* ---- 原始色板 ---- */
   --wc-color-cream-0: #FFFFFF;
@@ -19,7 +19,7 @@
   --wc-color-olive-100: #D3DFBA;
   --wc-color-olive-200: #CADCAB;
   --wc-color-olive-500: #A7C08F;
-  --wc-color-olive-600: #7E9A6A;
+  --wc-color-olive-600: #506747;
   --wc-color-olive-700: #506747;
   --wc-color-moss-50: #F6F4EE;
   --wc-color-moss-100: #C7D5BE;
@@ -63,25 +63,25 @@
 
   /* ---- 角色色板 ---- */
   --wc-role-0: #E8A87C;
-  --wc-role-0-wash-start: #D3DFBA;
-  --wc-role-0-wash-end: #D3DFBA;
-  --wc-role-0-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-0-wash-start: #F6E4D8;
+  --wc-role-0-wash-end: #F3D8C8;
+  --wc-role-0-wash: linear-gradient(165deg, #F6E4D8 0%, #F3D8C8 100%);
   --wc-role-1: #D4B56A;
-  --wc-role-1-wash-start: #D3DFBA;
-  --wc-role-1-wash-end: #D3DFBA;
-  --wc-role-1-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-1-wash-start: #F4EBD4;
+  --wc-role-1-wash-end: #EBDFC0;
+  --wc-role-1-wash: linear-gradient(165deg, #F4EBD4 0%, #EBDFC0 100%);
   --wc-role-2: #7A9E8E;
-  --wc-role-2-wash-start: #D3DFBA;
-  --wc-role-2-wash-end: #D3DFBA;
-  --wc-role-2-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-2-wash-start: #DCE8E2;
+  --wc-role-2-wash-end: #D0DFD7;
+  --wc-role-2-wash: linear-gradient(165deg, #DCE8E2 0%, #D0DFD7 100%);
   --wc-role-3: #6B8FA3;
-  --wc-role-3-wash-start: #D3DFBA;
-  --wc-role-3-wash-end: #D3DFBA;
-  --wc-role-3-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-3-wash-start: #D9E4EB;
+  --wc-role-3-wash-end: #CDDBE4;
+  --wc-role-3-wash: linear-gradient(165deg, #D9E4EB 0%, #CDDBE4 100%);
   --wc-role-4: #C5B4E3;
-  --wc-role-4-wash-start: #D3DFBA;
-  --wc-role-4-wash-end: #D3DFBA;
-  --wc-role-4-wash: linear-gradient(165deg, #D3DFBA 0%, #D3DFBA 100%);
+  --wc-role-4-wash-start: #EBE4F5;
+  --wc-role-4-wash-end: #E0D6F0;
+  --wc-role-4-wash: linear-gradient(165deg, #EBE4F5 0%, #E0D6F0 100%);
 
   /* ---- 间距 / 圆角 / 尺寸 / 描边 / 透明度 ---- */
   --wc-space-0: 0px;
@@ -194,14 +194,14 @@
   --wc-text-label-m-line: 18px;
   --wc-text-label-m-tracking: 0px;
   --wc-text-label-s-family: "HarmonyOS Sans SC", var(--wc-font-sans);
-  --wc-text-label-s-size: 11px;
+  --wc-text-label-s-size: 12px;
   --wc-text-label-s-weight: 500;
-  --wc-text-label-s-line: 15px;
-  --wc-text-label-s-tracking: 0.44px;
+  --wc-text-label-s-line: 16px;
+  --wc-text-label-s-tracking: 0.24px;
   --wc-text-caption-family: "HarmonyOS Sans SC", var(--wc-font-sans);
-  --wc-text-caption-size: 11px;
+  --wc-text-caption-size: 12px;
   --wc-text-caption-weight: 400;
-  --wc-text-caption-line: 15px;
+  --wc-text-caption-line: 16px;
   --wc-text-caption-tracking: 0px;
   --wc-text-num-m-family: "Inter", var(--wc-font-sans);
   --wc-text-num-m-size: 15px;

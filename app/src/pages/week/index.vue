@@ -11,6 +11,7 @@ import Icon from '@/components/Icon.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import RoleAnimalIcon from '@/components/RoleAnimalIcon.vue'
 import QuickAddSheet from '@/components/QuickAddSheet.vue'
+import OptionSheet from '@/components/OptionSheet.vue'
 import WeekNav, { type DayDot } from '@/components/WeekNav.vue'
 import { useStore } from '@/composables/useStore'
 import { usePageHeight } from '@/composables/usePageHeight'
@@ -44,6 +45,8 @@ const editingId = ref<string | null>(null)
 const editingTitle = ref('')
 const swipeOpenId = ref<string | null>(null)
 const quickOpen = ref(false)
+const scheduleTaskId = ref<string | null>(null)
+const heroCompact = ref(false)
 const expandedRoles = ref<Record<string, boolean>>({})
 const roleIds = computed(() => store.activeRoles.value.map((r) => r.id))
 
@@ -128,7 +131,23 @@ function goRoles() {
 function selectDay(dateStr: string) {
   if (dragging.value) return
   store.setFocusDate(dateStr)
-  uni.switchTab({ url: '/pages/today/index' })
+  const date = parseDate(dateStr)
+  const wd = ['日', '一', '二', '三', '四', '五', '六'][date.getDay()]
+  showToast(`已选中周${wd}，可到「今日」查看当天`)
+}
+
+function openSchedule(taskId: string) {
+  scheduleTaskId.value = taskId
+}
+
+function closeSchedule() {
+  scheduleTaskId.value = null
+}
+
+function onSchedulePick(index: number) {
+  const taskId = scheduleTaskId.value
+  scheduleTaskId.value = null
+  if (taskId) pickScheduleDate(taskId, index)
 }
 
 function isRoleExpanded(roleId: string) {
@@ -206,6 +225,7 @@ function refreshScrollMetrics() {
 
 function onScroll(e: { detail: { scrollTop: number } }) {
   edgeScroll.noteScroll(e.detail.scrollTop)
+  heroCompact.value = e.detail.scrollTop > 48
   if (dragging.value) refreshAfterScroll()
 }
 
@@ -328,7 +348,10 @@ function dayTagsFor(taskId: string) {
 
 function addTask(roleId: string) {
   const title = newTaskByRole.value[roleId]?.trim()
-  if (!title) return
+  if (!title) {
+    showToast('先写下这一件要务')
+    return
+  }
   store.addWeeklyTask(roleId, weekKey.value, title)
   newTaskByRole.value[roleId] = ''
   expandedRoles.value = { ...expandedRoles.value, [roleId]: true }
@@ -403,27 +426,32 @@ function onScrollTouchMove(e: unknown) {
               <text class="section__title wc-page-title">本周要务</text>
               <text class="section__hint wc-page-hint">{{ focusDateHint }}</text>
             </view>
+            <view class="section__add" @tap="quickAdd">
+              <text>＋ 记一件</text>
+            </view>
           </view>
           <WeekNav
             class="day-nav"
-            mode="day"
+            mode="days"
             :week-key="weekKey"
             :selected-date="store.focusDate.value"
             :day-dots="dayDots"
             day-slots
             :drop-active-date="dropActiveDate"
             :confirm-flash="confirmedDate"
+            @update:week-key="weekKey = $event"
             @select="selectDay"
           />
+          <text class="day-nav__hint">点选日期会记到今日，不会离开本周</text>
         </view>
 
-        <view class="hero-card">
+        <view class="hero-card" :class="{ 'hero-card--compact': heroCompact }">
           <view class="hero-card__copy">
             <text class="hero-card__quote">把日子，种成花</text>
             <text class="hero-card__sub">不必匆忙，每一步都算数。</text>
             <view class="hero-card__progress">
               <view class="hero-card__progress-row">
-                <text>{{ weekProgress.total ? '本周已完成' : '本周还空着' }}</text>
+                <text>{{ weekProgress.total ? '本周进度' : '本周还空着' }}</text>
                 <text class="hero-card__frac">{{ weekProgressText }}</text>
               </view>
               <view :key="weekKey" class="m3-progress-track">
@@ -531,13 +559,13 @@ function onScrollTouchMove(e: unknown) {
                 :role-color="store.roleColorVar(task.roleId)"
                 :day-tags="dayTagsFor(task.id)"
                 :highlight-tag="focusWeekdayTag"
-                :schedule-label="!task.done ? '改期' : undefined"
+                :schedule-label="!task.done ? '选日期' : undefined"
                 :schedule-options="scheduleDates"
                 :editing="editingId === task.id"
                 :edit-title="editingTitle"
                 @update:edit-title="editingTitle = $event"
                 @toggle="onItemTap(() => onComplete(task))"
-                @schedule="(index) => pickScheduleDate(task.id, index)"
+                @schedule-tap="openSchedule(task.id)"
                 @title-tap="onItemTap(() => startEdit(task))"
                 @save="(title) => saveEdit(task.id, title)"
               />
@@ -596,6 +624,13 @@ function onScrollTouchMove(e: unknown) {
       @close="quickOpen = false"
       @submit="submitQuickAdd"
     />
+    <OptionSheet
+      :open="!!scheduleTaskId"
+      title="选日期"
+      :options="scheduleDates"
+      @close="closeSchedule"
+      @select="onSchedulePick"
+    />
   </view>
 </template>
 
@@ -607,9 +642,40 @@ function onScrollTouchMove(e: unknown) {
   gap: 16rpx;
 }
 
+.section__titles {
+  flex: 1;
+  min-width: 0;
+}
+
 .day-nav {
   display: block;
   margin-top: 12rpx;
+}
+
+.day-nav__hint {
+  display: block;
+  margin-top: 12rpx;
+  font-size: var(--md-type-body-small);
+  color: var(--text-secondary);
+}
+
+.section__add {
+  flex-shrink: 0;
+  min-height: var(--md-touch-min);
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  background: var(--md-color-primary);
+  color: var(--md-color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--md-type-label-large);
+  font-weight: 500;
+}
+
+.section__add text {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .section__header + .hero-card {
@@ -620,8 +686,8 @@ function onScrollTouchMove(e: unknown) {
   display: flex;
   align-items: center;
   gap: 8rpx;
-  min-height: 328rpx;
-  padding: 32rpx 24rpx 32rpx 44rpx;
+  min-height: 220rpx;
+  padding: 24rpx 20rpx 24rpx 32rpx;
   border-radius: 44rpx;
   background: var(--md-color-secondary-container);
   margin-bottom: 32rpx;
@@ -658,12 +724,30 @@ function onScrollTouchMove(e: unknown) {
   margin-bottom: 12rpx;
 }
 
-.hero-card__frac { font-weight: 600; }
+.hero-card__frac {
+  font-family: var(--md-font-num);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 
 .hero-card__art {
-  width: 260rpx;
-  height: 268rpx;
+  width: 168rpx;
+  height: 172rpx;
   flex-shrink: 0;
+}
+
+.hero-card--compact {
+  min-height: 0;
+  padding: 16rpx 20rpx;
+}
+
+.hero-card--compact .hero-card__quote {
+  font-size: 32rpx;
+}
+
+.hero-card--compact .hero-card__sub,
+.hero-card--compact .hero-card__art {
+  display: none;
 }
 
 .section-head {
@@ -719,7 +803,7 @@ function onScrollTouchMove(e: unknown) {
 
 .role-group--compact .role-group__head {
   margin-bottom: 16rpx;
-  min-height: 48rpx;
+  min-height: var(--md-touch-min);
 }
 
 .role-group--compact .role-group__id {
@@ -742,15 +826,11 @@ function onScrollTouchMove(e: unknown) {
 }
 
 .role-group--compact .add-row__input {
-  min-height: 48rpx;
+  min-height: var(--md-touch-min-sm);
   font-size: var(--md-type-body-medium);
 }
 
 .role-group--compact .add-row__btn {
-  width: 48rpx;
-  height: 48rpx;
-  min-width: 48rpx;
-  min-height: 48rpx;
   background: var(--role-color, var(--md-color-primary));
   color: var(--md-color-on-primary);
 }
@@ -788,9 +868,11 @@ function onScrollTouchMove(e: unknown) {
 }
 
 .role-group__frac {
-  font-family: var(--md-font-script);
-  font-size: 42rpx;
+  font-family: var(--md-font-num);
+  font-size: 28rpx;
+  font-weight: 600;
   color: var(--md-color-script);
+  font-variant-numeric: tabular-nums;
 }
 
 .role-group__bar {
@@ -824,9 +906,12 @@ function onScrollTouchMove(e: unknown) {
 }
 
 .fab {
+  min-height: var(--md-touch-min);
   background: var(--md-color-primary);
   border-radius: 999rpx;
-  padding: 12rpx 28rpx;
+  padding: 0 32rpx;
+  display: inline-flex;
+  align-items: center;
 }
 
 .fab:active { opacity: 0.88; }
