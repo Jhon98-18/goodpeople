@@ -476,7 +476,6 @@ function renderToday() {
     </div>
     <div class="prog-row">
       <span>${st.total ? `${st.done} / ${st.total} 件已完成` : '今天还没有要务，先记一件'}</span>
-      <button class="chip-btn" id="todayQuick">＋ 记一件</button>
     </div>
     ${st.total ? `<div class="track"><i style="width:${Math.round(st.done/st.total*100)}%"></i></div>` : ''}
     <section class="inbox" data-drop-pending="1">
@@ -610,7 +609,6 @@ function bindToday() {
   if (inbox) bindDrop(inbox, data => { if (data.daily) moveDaily(data.daily, null); });
   $('pendingAdd').onclick = addPending;
   $('pendingInput').onkeydown = e => { if (e.key === 'Enter') addPending(); };
-  $('todayQuick').onclick = () => { const title = prompt('先放进待分配'); if (title && title.trim()) { state.daily.push({ id: uid(), roleId: null, date: state.focusDate, hour: null, span: 1, title: title.trim(), done: false, weeklyTaskId: null }); render(); } };
   page.querySelectorAll('[data-slot-add]').forEach(el => el.onclick = () => slotAdd(Number(el.dataset.slotAdd)));
   const hourOk = $('hourOk'); if (hourOk) hourOk.onclick = submitHour;
   const hourInput = $('hourInput'); if (hourInput) hourInput.onkeydown = e => { if (e.key === 'Enter') submitHour(); };

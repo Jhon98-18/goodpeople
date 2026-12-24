@@ -270,20 +270,6 @@ const dayDots = computed(() => {
   return map
 })
 
-function promptQuickAdd() {
-  uni.showModal({
-    title: '记一件',
-    editable: true,
-    placeholderText: '先放进待分配',
-    success: (res) => {
-      const title = res.content?.trim()
-      if (!res.confirm || !title) return
-      store.addDailyTask(selectedDate.value, title, null, null, null)
-      showToast('已记下')
-    },
-  })
-}
-
 function emptySlotHint(hour: number) {
   if (hour === 12 || hour === 13) return '午间休息，好好吃饭'
   if (hour >= 18) return '留一点空白'
@@ -439,9 +425,6 @@ function onScrollTouchMove(e: unknown) {
         <text class="day-progress-row__frac">
           {{ dayTotal ? `${dayDone} / ${dayTotal} 件已完成` : '今天还没有要务，先记一件' }}
         </text>
-        <view class="day-progress-row__fab" @tap="promptQuickAdd">
-          <text>＋ 记一件</text>
-        </view>
       </view>
       <view v-if="dayTotal" :key="selectedDate" class="day-growth">
         <view class="day-growth__track m3-progress-track">
@@ -727,32 +710,13 @@ function onScrollTouchMove(e: unknown) {
 .day-progress-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   margin-top: 20rpx;
-  gap: 16rpx;
 }
 
 .day-progress-row__frac {
   font-size: 24rpx;
   color: var(--md-color-script);
 }
-
-.day-progress-row__fab {
-  padding: 12rpx 28rpx;
-  border-radius: 999rpx;
-  background: var(--md-color-primary);
-  color: var(--md-color-on-primary);
-  font-size: var(--md-type-label-large);
-  font-weight: 500;
-}
-
-.day-progress-row__fab text {
-  color: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-}
-
-.day-progress-row__fab:active { opacity: 0.88; }
 
 .day-growth {
   margin-top: 16rpx;
